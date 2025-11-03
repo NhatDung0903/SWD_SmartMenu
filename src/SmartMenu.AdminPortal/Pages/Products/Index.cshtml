@@ -1,0 +1,72 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Sản phẩm";
+    ViewData["Subtitle"] = "Quản lý món bán, giá và trạng thái hiển thị";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Danh mục sản phẩm</h2>
+            <span class="text-muted">Lọc theo danh mục, cập nhật giá hoặc nhập liệu hàng loạt</span>
+        </div>
+        <div class="floating-toolbar">
+            <a class="btn btn-outline-primary" asp-page="Import">Nhập hàng loạt</a>
+            <a class="btn btn-primary" asp-page="Create">Thêm sản phẩm</a>
+        </div>
+    </div>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label class="form-label">Danh mục</label>
+            <select name="CategoryId" class="form-select" onchange="this.form.submit()">
+                <option value="">Tất cả danh mục</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(Model.CategoryId == category.Id ? "selected" : null)">@category.Name</option>
+                }
+            </select>
+        </div>
+    </form>
+
+    @if (!Model.Products.Any())
+    {
+        <div class="alert alert-info mb-0">Không tìm thấy sản phẩm nào cho danh mục đã chọn.</div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th class="text-end">Giá</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td><strong>@product.Sku</strong></td>
+                    <td>
+                        <div>@product.Name</div>
+                        <div class="text-muted small">@product.Description</div>
+                    </td>
+                    <td>@product.CategoryName</td>
+                    <td class="text-end">@product.Price.ToString("C")</td>
+                    <td class="text-center">
+                        <span class="@(product.Availability ? "tag status-published" : "tag status-archived")">@(product.Availability ? "Đang bán" : "Tạm ngừng")</span>
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@product.Id">Chỉnh sửa</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

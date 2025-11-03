@@ -1,0 +1,1511 @@
+﻿COURSE PROJECT REPORT
+Subject: SWD392
+– Da Nang, April 2025 –
+Table of Contents
+Record of Changes
+3
+I. Overview
+4
+I.1 Project Information
+4
+I.2 Project Team
+4
+II. Requirement Specification
+4
+II.1 Problem description
+4
+II.2 Major Features
+4
+II.3 Context Diagram
+4
+II.4 Nonfunction Requirements
+5
+II.5 Functional requirements
+5
+II.5.1 Actors
+5
+II.5.2 Use Cases
+5
+II.5.2 .1 Diagram(s)
+5
+II.5.2.2 Use case descriptions
+6
+II.5.3 Activity diagram
+8
+III. Analysis models.
+9
+III.1 Interaction diagrams
+9
+III.2 State diagram
+10
+IV. Design specification
+11
+IV.1 Integrated Communication Diagrams
+11
+IV.2 System High-Level Design
+11
+IV.3 Component and Package Diagram
+11
+IV.4 Class diagram
+12
+IV.5 Database Design
+12
+V. Implementation
+13
+V.1 Map architecture to the structure of the project
+13
+V.2 Map Class Diagram and Interaction Diagram to Code
+13
+V. Applying Alternative Architecture Patterns
+13
+V.1 Applying the service-oriented architecture
+13
+V.2 Applying Service Discovery Pattern in the service-oriented architecture
+13
+Record of Changes
+Date
+A*
+M, D
+In charge
+Change Description
+aa
+*A - Added M - Modified D - Deleted
+I. Overview
+I.1 Project Information
+Project name: << Cafeteria Ordering System>>
+Project code: <<COS>>
+Group name: <<SWD392-G
+4
+>>
+Software type: <<Software Type: Web, Mobile App,..>>
+I.2 Project Team
+Full Name
+Role
+Email
+  Mobile
+Nguyen Van Vinh
+ Lecturer
+ kiennt@fe.edu.vn
+ 0912656836
+Le Quoc Trieu
+ Leader
+Ho Van Phong
+ Member
+Nguyen Anh Tuan
+ Member
+Cao Nhat Dung
+ Member
+II. Requirement Specification
+II.1 Problem description
+The current operational model of retail chains like cafes and fast-food restaurants relies heavily on manual menu and price updates, which creates several inefficiencies. Businesses often face delayed updates to their displays, leading to discrepancies in the displayed prices, which can confuse customers and result in overcharges. Additionally, traditional design tools like Photoshop or Canva are used to update menu displays, which are both time-consuming and error-prone. This manual process not only creates operational delays but also makes it difficult to keep menus up to date across multiple locations.
+Moreover, integration with Point-of-Sale (POS) systems is non-existent, meaning that prices and menu changes cannot be automatically reflected in real-time on digital signage. This disconnection from the POS system causes frequent pricing errors, inventory mismanagement, and a lack of real-time synchronization, all contributing to higher operational costs, inaccurate stock levels, and poor customer experience.
+SmartMenu is designed to resolve these challenges. It offers a comprehensive digital solution that automates menu management, synchronizes pricing across all displays, and integrates with POS systems. Through real-time updates, centralized menu management, and user-friendly interfaces, SmartMenu enables businesses to easily update prices, create dynamic playlists, and improve the overall customer experience. By replacing outdated manual processes, SmartMenu ensures accurate pricing, consistent menu displays, and efficiency across all retail locations.
+II.2 Major Features 
+[Include a numbered list of the major features of the new product, emphasizing those features that distinguish it from previous or competing products. Specific user requirements and functional requirements may be traced back to these features.]
+<<Sample:
+FE-01:
+Order and pay for meals from the cafeteria menu to be picked up or delivered.
+FE-02:
+Order and pay for meals from local restaurants to be delivered.
+FE-03:
+Create, view, modify, and cancel meal subscriptions for standing or recurring meal orders, or for daily special meals.
+FE-04:
+Create, view, modify, delete, and archive cafeteria menus.
+FE-05:
+View ingredient lists and nutritional information for cafeteria menu items.
+Feature ID
+Feature Name
+Description
+FE-01
+Manage Menu Templates
+Web Admin can create, update, delete, and archive digital menu templates.
+FE-02
+Dynamic Price Update
+Web Admin can update product prices in real-time, and the updates will be synchronized across all connected display screens.
+FE-03
+Menu Instance Creation
+Brand Manager can combine templates and product menus to create instance templates for specific promotions or events.
+FE-04
+User Management
+Admin can manage user roles, including assigning access levels (e.g., Brand Manager, Store Manager, etc.) for the Web System.
+FE-05
+Real-time Updates
+All menu and price updates from the Web System are reflected in real-time on the SmartTV displays, ensuring accurate and up-to-date information 
+FE-06
+Access Control
+Secure login and role-based access control to the Web Admin system to protect sensitive business information.
+FE-07
+Dashboard and Analytics
+Web Admin has access to a dashboard showing real-time analytics, including menu performance, sales, and update history.
+II.3 Context Diagram
+[Context Diagram is the highest-level system analysis diagram, showing the system as a "black box" with:
+External entities interacting with the system
+Data flows into and out of the system
+]
+II.4 Nonfunctional requirements 
+Real-Time Data Sync: The system will update menu prices and items in real-time across all SmartTV displays using internal RESTful APIs. No direct integration with third-party APIs (e.g., weather data) is required.
+Internal AI Integration: The system integrates with an internal AI-based itinerary generator for location-based recommendations and dynamic content, ensuring accurate and up-to-date menus and promotions.
+Service-Oriented Architecture: The system is modular, with services built using a RESTful API architecture. This ensures scalability and easier updates without affecting other parts of the system.
+Future Scalability: The system is designed for future integration with third-party services (e.g., travel recommendations, weather APIs) without major changes to the architecture.
+[Provide the descriptions for 
+the
+ functions which have no UI (or not screens), i.e batch/cron job, service, API, etc.]
+#
+Feature
+System Function
+Description
+1
+Real-Time Data Sync
+API Service
+The system must ensure real-time synchronization between the Web System, SmartTV Display, POS, and Inventory Systems. Data updates (e.g., prices, stock levels) should be reflected instantly across all connected devices. This ensures accuracy and timeliness in information displayed on SmartTVs.
+2
+Automated Backup
+Cron Job
+The system should run an automated backup process every 24 hours, ensuring that all menu templates, playlists, and pricing data are securely backed up to the cloud or on-premise storage. The backup process must not interfere with real-time system operations.
+3
+Performance Monitoring
+Service
+The system must have a monitoring service that runs in the background to track system health, including CPU usage, memory, and network activity. Alerts should be triggered for system failures or abnormal performance to maintain high availability and efficiency.
+4
+Data Integrity Check
+Batch Job
+A batch job runs periodically (e.g., once a week) to verify the integrity of the database. It checks for any inconsistencies, such as missing data or broken references between templates, menus, and prices. This helps ensure that data is not corrupted over time
+5
+Cache Management
+API Service
+SmartMenu must utilize a caching mechanism to store frequently accessed menu data, ensuring faster response times. Cache expiry should be dynamic, invalidating data when changes occur in the backend system, such as new menu updates or price changes
+6
+Error Logging
+Logging Service
+Logs critical system errors for troubleshooting and keeps track of unresolved issues.
+7
+User Authentication
+Authentication API
+The system must provide an authentication API for users to securely log in to the Web System. This API should support OAuth for third-party login (e.g., Google, Facebook) and basic authentication
+8
+Payment Integration
+Payment Gateway API
+Integrates with ZaloPay (or other gateways) to enable cashless payments for retail chains, ensuring secure and real-time payment processing.
+9
+Data Synchronization (POS)
+API Service
+The POS system must periodically push sales data and price adjustments to the SmartMenu system via an API. This ensures that SmartMenu displays always have up-to-date pricing and menu items according to the latest data from the retail store's POS system.
+II.5 Functional requirements
+II.5
+.1 Actors
+[An actor is a person (or sometimes another software system or a hardware device) that interacts with the system to perform a use case. Following are some questions you might ask to help user representatives identify actors
+Who (or what) is notified when something occurs within the system?
+Who (or what) provides information or services to the system?
+Who (or what) helps the system respond to and complete a task?
+This part gives the description of system actors, you can follow the table form as below]
+#
+Actor
+Description
+1
+Administrator
+Manages user accounts, system configuration, and global templates.
+2
+Brand Manager
+Creates and manages templates, menus, and playlists for the entire retail chain. Responsible for scheduling campaigns (e.g., breakfast, lunch, dinner menus).
+3
+Store Staff
+Operates the SmartMenu Web system (instead of mobile in your scope), can preview playlists, and ensure they are properly displayed at the store.
+4
+SmartTV Display
+Acts as a passive device that retrieves and displays the playlists/menus in real time.
+5
+User
+Users interact with SmartMenu primarily through the SmartTV displays in retail locations (e.g., cafes or restaurants). They view dynamic digital menus, promotions, and prices. The user experience depends on the accuracy of the menu items and prices displayed, as well as the clarity of promotions
+6
+POS System (External System)
+Provides real-time pricing and transaction data to ensure the SmartMenu always shows accurate information.
+7
+Inventory System (External System)
+Supplies product availability and stock information to prevent showing items that are out of stock.
+ 
+II.5.2 Use Cases
+[A use case (UC) describes a sequence of interactions between a system and an external actor that results in the actor being able to achieve some outcome of value. The names of use cases are always written in the form of a verb followed by an object. Select strong, descriptive names to make it evident from the name that the use case will deliver something valuable for some user]
+#
+Use Case Name
+Description
+UC-01
+Register Account
+Allows a new member (Administrator/Brand Manager/Store Staff) to create an account with email and password. Credentials are stored securely via the Authentication Service.
+UC-02
+Log In to System
+Authenticates an existing user and opens their dashboard. The system validates credentials and issues a session/JWT with role-based permissions.
+UC-03
+Manage Users & Roles
+Administrator creates/updates/deactivates accounts; assigns roles (Admin, Brand Manager, Store Staff) and permissions for web modules.
+UC-04
+Create Template
+Brand Manager designs a digital menu template (layout, placeholders, media). Template metadata and assets are saved to storage/DB for reuse
+UC-05
+Manage Menu Items & Prices
+Brand Manager adds/edits products (name, SKU, category) and sets prices. Supports bulk update and price versioning.
+UC-06
+Create Template Instance
+Brand Manager binds a template with a selected menu/price list to produce a renderable 
+template instance
+ for a campaign or time slot..
+UC-07
+Create & Edit Playlist
+Brand Manager assembles multiple template instances into a playlist; sets order and per-slide duration.
+UC-08
+Schedule Playlist
+Brand Manager schedules playlists to devices/groups (stores) by date/time and recurrence rules (breakfast/lunch/dinner, promos). Conflicts are validated before saving..
+UC-09
+Preview & Publish
+User previews a template/playlist in the browser; upon approval, publishes to targeted SmartTV devices. System pushes render config to devices
+UC-10
+Real-Time Price Sync (POS)
+System ingests price updates from the POS via API/webhook and updates active price lists; affected screens receive live refresh signals.
+UC-11
+Stock Sync (Inventory)
+System receives stock status from the Inventory System; items out-of-stock are hidden/marked on displays according to rules.
+UC-12
+View Reports & Analytics
+Admin/Brand Manager view dashboards: device status, playlist coverage, update history, price/stock sync logs, and basic engagement proxies.
+UC-13
+Payment Integration (Optional)
+System posts payment intents to a Payment Gateway (e.g., ZaloPay) for campaigns requiring paid add-ons; stores confirmations and audit logs.
+UC-14
+Audit & Error Logging
+System records admin actions, publish/schedule operations, and device errors; admins can filter/export logs for compliance and troubleshooting.
+II.5.2 .1 Diagram(s)
+[Provide the UC diagram(s) to show the actor-UCs and UC-UC relationships like the sample below. You can have multiple UC diagrams for the system]
+Sử dụng Al(Prompt): 
+Draw a UML Use Case Diagram for the SmartMenu System. 
+Use a rectangle to represent the system boundary labeled "SmartMenu System". 
+Inside the boundary, include the following use cases (in ovals):
+- UC-01 Register Account
+- UC-02 Log In to System
+- UC-03 Manage Users & Roles
+- UC-04 Create Template
+- UC-05 Manage Menu Items & Prices
+- UC-06 Create Template Instance
+- UC-07 Create & Edit Playlist
+- UC-08 Schedule Playlist
+- UC-09 Preview & Publish Playlist
+- UC-10 Real-Time Price Sync (POS)
+- UC-11 Stock Sync (Inventory)
+- UC-12 View Reports & Analytics
+- UC-13 Payment Integration (optional)
+- UC-14 Audit & Error Logging
+Place the following actors (stick figures) outside the boundary:
+- Administrator
+- Brand Manager
+- Store Staff
+- User (Customer)
+- SmartTV Display
+- POS System (external)
+- Inventory System (external)
+- Payment Gateway (optional)
+Connect actors to use cases:
+- Administrator: Register Account, Log In to System, Manage Users & Roles, View Reports & Analytics, Audit & Error Logging
+- Brand Manager: Register Account, Log In to System, Create Template, Manage Menu Items & Prices, Create Template Instance, Create & Edit Playlist, Schedule Playlist, Preview & Publish Playlist, View Reports & Analytics
+- Store Staff: Register Account, Log In to System, Preview & Publish Playlist
+- User (Customer): View Menu on SmartTV Display
+- SmartTV Display: linked with Preview & Publish Playlist, Schedule Playlist
+- POS System: Real-Time Price Sync (POS)
+- Inventory System: Stock Sync (Inventory)
+- Payment Gateway: Payment Integration
+Style the diagram clearly with stick figures for actors and ovals for use cases, grouped logically inside the system boundary.
+II.5.2.2 Use case descriptions
+This part describes the use cases, you can follow the table form as below]
+ID
+Use Case
+Actors
+Use Case Description
+01
+Register Account
+Administrator, Brand Manager, Store Staff
+Allows a new member to create an account by entering email, password, and role information. The system stores credentials securely through the authentication service.
+02
+Log In to System
+Administrator, Brand Manager, Store Staff
+Enables existing users to authenticate and access their dashboard. System validates credentials and applies role-based permissions.
+03
+Create / Update Templates
+Brand Manager
+Lets Brand Manager design and edit menu templates (layouts, images, placeholders). Templates are saved in the database for reuse in playlists.
+04
+Manage Menu Items & Prices
+Brand Manager
+Brand Manager can add, edit, or delete menu items, set prices, and define promotions. Price updates sync automatically with POS if integrated.
+05
+Create Playlist
+Brand Manager
+Combines multiple template instances into a playlist, defining sequence and timing for each template.
+06
+Schedule Playlist
+Brand Manager
+Schedules playlists to display on SmartTV devices at specific times (e.g., breakfast, lunch, dinner, promotions).
+07
+Preview & Publish Playlist
+Brand Manager, Store Staff
+Provides preview of playlist before publishing. Once confirmed, the system pushes playlists to SmartTV devices.
+08
+View Menu on SmartTV
+User (Store Visitor)
+Customers at the store view dynamic menus on SmartTV displays, updated in real-time with current prices and availability.
+09
+Manage User Accounts
+Administrator
+Administrator manages user accounts, roles, and permissions for the system.
+10
+Generate Reports & Analytics
+Administrator, Brand Manager
+Generates reports about playlists, template usage, device status, and synchronization logs for decision-making.
+11
+Real-Time Price Sync
+POS System
+POS provides real-time price updates to the system, which automatically refreshes menu displays to ensure accuracy.
+12
+Stock Sync
+Inventory System
+Updates menu items with stock availability information, ensuring out-of-stock items are hidden or marked as unavailable.
+13
+Process Payments (Optional)
+Payment Provider
+When integrated, processes payments for transactions (e.g., prepaid campaigns or promotions) through third-party providers like ZaloPay.
+Functional Description Template
+UC-04 – Manage Menu Items & Prices
+UC ID and Name:
+UC-04 – Manage Menu Items & Prices
+Created By:
+Date Created:
+Primary Actor:
+Brand Manager
+Secondary Actors:
+POS System (optional), Inventory System (optional)
+Trigger:
+Brand Manager opens the Menu & Price Management module.
+Description:
+This use case allows the Brand Manager to create, edit, and delete menu items and set/update their prices. The system ensures data consistency, logs changes, and optionally syncs with POS.
+Preconditions:
+PRE-1: Brand Manager is logged in with proper permissions.
+PRE-2: Menu database is accessible.
+Postconditions:
+POST-1: Updated menu item and price data stored in the database.
+POST-2: Devices receive notification for live refresh.
+POST-3: Change audit entry recorded.
+Normal Flow:
+4.0.1 Manager opens menu management page.
+4.0.2 System displays current menu items.
+4.0.3 Manager adds/edits/deletes item details (name, SKU, category, price).
+4.0.4 System validates fields (non-empty, valid SKU, price ≥ 0).
+4.0.5 Manager submits changes.
+4.0.6 System stores updated data and logs version history.
+4.0.7 System refreshes any playlists using updated items.
+Alternative Flows:
+4.1 Bulk Import: Manager uploads CSV; system validates and applies changes in batch.
+4.2 POS Integration: Price fields are read-only; updates come from POS.
+Exceptions:
+4.0.E1: SKU conflict → reject update.
+4.0.E2: Database connection error → rollback and show error.
+Priority:
+High - Must Have.
+Frequency of Use:
+Weekly to daily
+Business Rules:
+BR-01: Prices must be non-negative. BR-02: SKU must be unique.
+Other Information:
+Menu updates should propagate to devices within 1 minute.
+Assumptions:
+POS/Inventory integration is configured correctly.
+UC-06 Schedule Playlist
+UC ID and Name:
+UC-06 Schedule Playlist
+Created By:
+Date Created:
+Primary Actor:
+Brand Manager
+Secondary Actors:
+SmartTV Display, Device Management Service
+Trigger:
+Brand Manager selects a playlist and clicks “Schedule” from the web system.
+Description:
+This use case allows the Brand Manager to schedule one or more playlists for display on SmartTV devices at specific times and dates. The system ensures that schedules do not overlap and delivers the playlists to the targeted devices in real time.
+Preconditions:
+PRE-1: The Brand Manager is authenticated and authorized.
+PRE-2: At least one playlist with valid template instances exists.
+PRE-3: Target SmartTV devices are registered in the system.
+Postconditions:
+POST-1: A new schedule is stored in the database.
+POST-2: Target SmartTV devices receive updated schedule information.
+POST-3: Audit log records the scheduling action.
+Normal Flow:
+6.0.1 Brand Manager navigates to the playlist management page.
+6.0.2 System displays available playlists.
+6.0.3 Brand Manager selects a playlist.
+6.0.4 System prompts for scheduling details (date, time window, recurrence, device scope).
+6.0.5 Brand Manager enters scheduling details and submits.
+6.0.6 System validates data and checks for conflicts.
+6.0.7 System saves schedule and pushes update to SmartTV devices.
+6.0.8 System displays confirmation message.
+Alternative Flows:
+6.1 Conflict Detected:
+6.1.1 System detects a conflicting schedule.
+6.1.2 System suggests resolution (priority order or overwrite).
+6.1.3 Brand Manager confirms resolution, then system returns to step 6.0.7.
+6.2 Test Mode (Staging Device):
+6.2.1 Brand Manager selects “Test Device Only” before scheduling.
+6.2.2 System deploys schedule only to staging device.
+6.2.3 If successful, manager approves rollout to all devices.
+Exceptions:
+6.0.E1: Invalid date/time format → system shows error and prompts for correction.
+6.0.E2: Target devices offline → system queues the schedule and retries until devices are available.
+6.0.E3: Database error → rollback, show error message, no schedule saved.
+Priority:
+High - Must Have.
+Frequency of Use:
+Daily to weekly (depending on menu and promotion updates).
+Business Rules:
+BR-01: A device cannot run two playlists at the same time without explicit priority.
+BR-02: Scheduling changes must be logged for compliance.
+Other Information:
+Device push notifications should occur within 1 minute of scheduling.
+If push fails, devices poll for new schedules at 5-minute intervals.
+Assumptions:
+Network connectivity between server and SmartTV devices is stable.
+Time synchronization across all devices is accurate.
+UC-07 – Preview & Publish Playlist
+UC ID and Name:
+UC-07 – Preview & Publish Playlist
+Created By:
+Date Created:
+Primary Actor:
+Brand Manager
+Secondary Actors:
+Store Staff, SmartTV Devices
+Trigger:
+Brand Manager selects a playlist and clicks “Preview” or “Publish”.
+Description:
+This use case allows Brand Managers to preview playlists before publishing them to SmartTV devices, ensuring accuracy and approval before rollout.
+Preconditions:
+PRE-1: Valid playlist exists.
+PRE-2: Templates and assets are complete and accessible.
+Postconditions:
+POST-1: Published playlists assigned to target SmartTVs.
+POST-2: Audit logs updated.
+POST-3: Devices show confirmation status.
+Normal Flow:
+7.0.1 Manager selects a playlist.
+7.0.2 System renders preview in the browser.
+7.0.3 Manager reviews and approves.
+7.0.4 Manager clicks “Publish” and selects target devices.
+7.0.5 System bundles render config and assets.
+7.0.6 Devices fetch and confirm the playlist.
+7.0.7 System displays publish success message.
+Alternative Flows:
+7.1 Staging Device Mode: Playlist is published to a test device first.
+7.2 Selective Publish: Playlist is only pushed to selected stores.
+Exceptions:
+7.0.E1: Missing assets → show error, block publish.
+7.0.E2: Some devices unreachable → retry and mark partial success..
+Priority:
+High - Must Have.
+Frequency of Use:
+Daily
+Business Rules:
+BR-01: Only approved playlists can be published.
+Other Information:
+Devices retry fetch every 5 minutes if offline.
+Assumptions:
+SmartTVs have network connectivity.
+b. Business Rules
+Provide the business rules those are applied only to the use case
+ID
+Business Rule
+Business Rule Description
+BR1
+Password Security
+User passwords must be stored using salted hashing (e.g., bcrypt or SHA-256). Plaintext passwords are not permitted.
+BR2
+Unique SKU
+Every menu item must have a unique SKU across the system to prevent duplicate entries.
+BR3
+Non-Negative Pricing
+Menu item prices must always be greater than or equal to zero. Negative values are invalid.
+BR4
+Price Source Priority
+If POS integration is enabled, SmartMenu uses POS as the single source of truth for prices. Manual price edits are disabled in this mode.
+BR5
+Playlist Conflict Handling
+No two playlists can overlap on the same device without an assigned priority. The system must resolve conflicts before scheduling.
+BR6
+Device Synchronization
+All SmartTV devices must synchronize time with the central server to ensure scheduled playlists display correctly.
+BR7
+Stock Visibility
+Items marked as “out of stock” by the Inventory System must be hidden or flagged as unavailable in SmartTV menus.
+BR8
+Publish Approval
+Only playlists marked as “Approved” by the Brand Manager can be published to SmartTV devices. Draft playlists are excluded.
+BR9
+Audit Logging
+All administrative actions (account changes, menu updates, playlist scheduling/publishing) must be logged with timestamp, actor, and action details.
+BR10
+Payment Compliance
+When processing payments, the system must comply with the PCI-DSS standard, and no credit card information can be stored locally.
+II.5.3 Activity diagram
+[This part describes the use cases, you can follow the table form as below]
+Sample:
+Sử dụng Al(Prompt): 
+Draw a UML Activity Diagram for the use case UC-07 "Create & Edit Playlist" in the SmartMenu System.
+Start state: Brand Manager logs into the system.
+Activities:
+1. Brand Manager opens the Playlist Management module.
+2. System displays the list of available playlists.
+3. Brand Manager selects an existing playlist or chooses "Create New".
+4. System shows playlist editor with available template instances.
+5. Brand Manager adds, edits, or removes items (template instances).
+6. System validates input (check template existence, no empty playlist).
+7. Brand Manager saves the playlist.
+8. System updates the database with changes.
+9. System notifies devices (SmartTVs) for updated playlist availability.
+Decision nodes:
+- If validation fails → Show error and return to editing step.
+- If SmartTV devices are offline → Queue update until devices are available.
+End state: Playlist updated and available for scheduling or publishing.
+Style:
+- Use initial filled circle for Start.
+- Use rounded rectangles for actions.
+- Use diamonds for decision points.
+- Use filled circle with outer ring for End.
+- Arrange flow from top to bottom clearly.
+II.6 
+Entity Relationship Diagram
+[Provide the entity relationship diagram and the entity descriptions in the table format as below]
+Sử dụng AI(Prompt):
+Draw an Entity Relationship Diagram (ERD) for the SmartMenu System.
+Entities and their attributes:
+- BrandManagers (manager_id, name, email, password, role_id)
+- Roles (role_id, role_name, permissions)
+- Stores (store_id, store_name, address, manager_id)
+- Categories (category_id, category_name)
+- Devices (device_id, store_id, status, identifier)
+- Products (product_id, name, description, price, image_url, availability, category_id)
+- MenuTemplates (template_id, name, layout, metadata)
+- Playlists (playlist_id, name, description, created_by)
+- PlaylistItems (playlist_item_id, playlist_id, product_id, display_order)
+- Schedules (schedule_id, playlist_id, device_id, start_time, end_time, recurrence, priority)
+- Promotions (promotion_id, name, description, discount_value, start_date, end_date)
+Relationships:
+- BrandManagers → Roles: many-to-one (each Brand Manager has one Role).
+- Stores → BrandManagers: many-to-one (each Store managed by one Brand Manager).
+- Devices → Stores: many-to-one (each Device belongs to one Store).
+- Products → Categories: many-to-one (each Product belongs to one Category).
+- MenuTemplates are independent (used for playlist creation).
+- Playlists → BrandManagers: many-to-one (created by a Brand Manager).
+- PlaylistItems → Playlists: many-to-one.
+- PlaylistItems → Products: many-to-one.
+- Schedules → Playlists: many-to-one.
+- Schedules → Devices: many-to-one.
+- Promotions (optional) → Products: many-to-many (a product can have multiple promotions, a promotion can apply to multiple products).
+Style:
+- Use standard ERD notation (rectangles for entities, diamonds or connectors for relationships).
+- Show primary keys (underlined) and foreign keys.
+- Use crow’s foot notation for cardinality (1-to-many, many-to-many).
+- Layout clearly with entities grouped logically (users, products, playlists, schedules).
+Bảng Mô tả các Thực thể (Entities) cho SmartMenu
+Entity Name
+Description 
+BrandManagers
+Stores account information for individuals managing the SmartMenu system, including name, email, password, and linked role.
+Roles
+Defines different roles within the system (e.g., Admin, Store Manager, Content Creator) to assign functional permissions to BrandManagers
+Stores
+Contains detailed information about stores or branches where SmartTV devices are deployed and managed.
+Categories
+Used to classify products (e.g., Beverages, Main Courses, Desserts) for easier management and display.
+Devices
+Stores information about the SmartTV devices displaying the menu, including identifiers, operational status (online/offline), and linkage to the store it belongs to
+Products
+Stores detailed information about each food item or beverage on the menu, including name, description, price, image URL, availability status, and linked category.
+MenuTemplates
+Contains pre-designed layout templates for menus, helping BrandManagers quickly create visually appealing and consistent menu displays.
+Playlists
+Stores information about menu playlists, which are collections of products/templates configured to display in a specific sequence.
+PlaylistItems
+An intermediary table storing detailed information about which products are included in a specific playlist and their display order.
+Schedules
+Stores information about the schedule for playing playlists on specific devices, including start/end times, recurrence rules, and priority levels.
+Promotions
+ (Optional)
+(If applicable) Stores information about promotional campaigns or discounts that can be displayed on the menu, including application periods and promotion details.
+III. Analysis models. 
+III.1 Interaction diagrams
+[Interaction diagrams
+ are a type of UML diagram that illustrate how objects interact in a particular scenario of a use case. They focus on the flow of 
+messages
+ between 
+objects or components
+ over time.
+There are two main types:
+Sequence Diagram
+ – Emphasizes the time-ordering of messages
+Communication Diagram
+ – Emphasizes the structure and relationships between objects]
+III.1.1.Sequence Diagram
+[Provide the sequence diagram(s) for the feature, see the sample below]
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-01 "Register Account" in the SmartMenu System.
+Actors/Objects:
+- Actor: Administrator / Brand Manager / Store Staff
+- Web Browser (UI)
+- Authentication Service
+- Database
+Flow:
+1. Actor opens the registration page on the Web Browser.
+2. Web Browser displays registration form.
+3. Actor enters email, password, role, and submits the form.
+4. Web Browser sends "register request" to Authentication Service.
+5. Authentication Service validates input (check email format, password strength, required fields).
+6. Authentication Service checks if email already exists (query Database).
+7. If email exists → return "error: account already exists" to Web Browser → show error to Actor.
+8. If valid → Authentication Service hashes password and stores new account in Database.
+9. Database confirms account creation.
+10. Authentication Service sends "registration success" response to Web Browser.
+11. Web Browser shows confirmation message to Actor.
+Notes:
+- Show activation bars on lifelines for each process.
+- Use alt fragment for the decision: [Email already exists] vs [Registration success].
+- Arrange lifelines left-to-right: Actor → Web Browser → Authentication Service → Database.
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-02 "Log In to System" in the SmartMenu System.
+Actors/Objects:
+- Actor: Administrator / Brand Manager / Store Staff
+- Web Browser (UI)
+- Authentication Service
+- Database
+Flow:
+1. Actor opens the login page on the Web Browser.
+2. Web Browser displays the login form.
+3. Actor enters email and password, then submits the form.
+4. Web Browser sends "login request" to Authentication Service.
+5. Authentication Service validates input (check empty fields, format).
+6. Authentication Service queries Database for account credentials by email.
+7. Database returns account information (hashed password, role).
+8. Authentication Service verifies password (compare hash).
+9. Decision:
+   - If password invalid → return "error: invalid credentials" to Web Browser → show error to Actor.
+   - If valid → generate JWT/session token with role-based permissions.
+10. Authentication Service sends "login success + session token" to Web Browser.
+11. Web Browser redirects Actor to their dashboard (Admin, Brand Manager, or Store Staff).
+Notes:
+- Show activation bars for each participant.
+- Use an "alt fragment" for the decision [Invalid credentials] vs [Successful login].
+- Lifelines should be arranged left-to-right: Actor → Web Browser → Authentication Service → Database.
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-03 "Manage Users & Roles" in the SmartMenu System.
+Actors/Objects:
+- Actor: Administrator
+- Web Browser (UI)
+- User Management Service
+- Database
+Flow:
+1. Administrator logs into the system via Web Browser.
+2. Administrator selects "Manage Users & Roles" from the dashboard.
+3. Web Browser sends request to User Management Service.
+4. User Management Service queries Database for current user accounts and roles.
+5. Database returns list of users and roles.
+6. Web Browser displays the user management interface (list of users, roles, permissions).
+7. Administrator chooses an action: [Create new user] OR [Update existing user] OR [Deactivate user] OR [Assign role].
+8. Web Browser sends the chosen action to User Management Service.
+9. User Management Service validates input and updates Database.
+10. Database confirms update.
+11. User Management Service returns success/failure response to Web Browser.
+12. Web Browser refreshes the user management view for Administrator.
+Decision / alt fragment:
+- If validation fails → return "error message" and display to Administrator.
+- If successful → update displayed user list with new/modified account details.
+Notes:
+- Show activation bars on each lifeline.
+- Use alt fragment for [Error case] vs [Success case].
+- Arrange lifelines left-to-right: Administrator → Web Browser → User Management Service → Database.
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-04 "Manage Menu Items & Prices" in the SmartMenu System.
+Actors/Objects:
+- Actor: Brand Manager
+- Web Browser (UI)
+- Menu Management Service
+- Database
+- POS System (optional)
+Flow:
+1. Brand Manager logs into the system via Web Browser.
+2. Brand Manager navigates to "Menu Items & Prices" management module.
+3. Web Browser sends request to Menu Management Service.
+4. Menu Management Service queries Database for current menu items and prices.
+5. Database returns list of menu items with details.
+6. Web Browser displays menu management interface to Brand Manager.
+7. Brand Manager chooses an action: [Add new item] OR [Edit item] OR [Delete item] OR [Update price].
+8. Web Browser sends the chosen action and data to Menu Management Service.
+9. Menu Management Service validates input (check SKU uniqueness, non-negative price).
+10. Decision / alt fragment:
+   - If validation fails → return "error message" to Web Browser → show error to Brand Manager.
+   - If validation succeeds:
+     a. Menu Management Service updates Database.
+     b. Database confirms changes.
+     c. If POS integration is enabled → Menu Management Service sends price updates to POS System.
+     d. POS System acknowledges update.
+11. Menu Management Service returns success message to Web Browser.
+12. Web Browser refreshes updated menu view for Brand Manager.
+Notes:
+- Show activation bars on lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Show optional interaction with POS System for price synchronization.
+- Lifelines left-to-right: Brand Manager → Web Browser → Menu Management Service → Database → POS System.
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-05 "Create Template" in the SmartMenu System.
+Actors/Objects:
+- Actor: Brand Manager
+- Web Browser (UI)
+- Template Management Service
+- Database
+Flow:
+1. Brand Manager logs into the system via Web Browser.
+2. Brand Manager navigates to the "Create Template" module.
+3. Web Browser requests the template editor from Template Management Service.
+4. Template Management Service responds with blank template editor (layout, placeholders, media upload options).
+5. Web Browser displays the template editor to Brand Manager.
+6. Brand Manager designs template (adds layout, placeholders, images, media).
+7. Web Browser sends template data to Template Management Service.
+8. Template Management Service validates input (non-empty layout, valid file types, metadata required).
+9. Decision / alt fragment:
+   - If validation fails → Template Management Service returns error → Web Browser shows error to Brand Manager.
+   - If validation succeeds:
+     a. Template Management Service stores template data into Database.
+     b. Database confirms save.
+10. Template Management Service returns success message to Web Browser.
+11. Web Browser shows confirmation: “Template created successfully.”
+Notes:
+- Show activation bars on lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Lifelines arranged left-to-right: Brand Manager → Web Browser → Template Management Service → Database.
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-06 "Create Template Instance" in the SmartMenu System.
+Actors/Objects:
+- Actor: Brand Manager
+- Web Browser (UI)
+- Template Management Service
+- Database
+Flow:
+1. Brand Manager logs into the system via Web Browser.
+2. Brand Manager navigates to the "Create Template Instance" module.
+3. Web Browser requests available templates and menu/price lists from Template Management Service.
+4. Template Management Service queries Database for saved templates and menus.
+5. Database returns templates and menu/price lists.
+6. Web Browser displays list of templates and menu options to Brand Manager.
+7. Brand Manager selects a template and associates it with a chosen menu/price list.
+8. Web Browser sends template-instance data to Template Management Service.
+9. Template Management Service validates input (template exists, menu selected, required fields filled).
+10. Decision / alt fragment:
+   - If validation fails → return "error message" to Web Browser → show error to Brand Manager.
+   - If validation succeeds:
+     a. Template Management Service creates a new Template Instance record in Database.
+     b. Database confirms save.
+11. Template Management Service returns success message to Web Browser.
+12. Web Browser shows confirmation: “Template Instance created successfully.”
+Notes:
+- Show activation bars on lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Lifelines arranged left-to-right: Brand Manager → Web Browser → Template Management Service → Database.
+Sử dụng AI(Prompt):
+Draw a UML Sequence Diagram for the use case UC-07 "Create & Edit Playlist" in the SmartMenu System.
+Actors/Objects:
+- Actor: Brand Manager
+- Web Browser (UI)
+- Playlist Management Service
+- Database
+Flow:
+1. Brand Manager logs into the system via Web Browser.
+2. Brand Manager navigates to "Playlist Management" module.
+3. Web Browser requests playlist data from Playlist Management Service.
+4. Playlist Management Service queries Database for existing playlists and template instances.
+5. Database returns playlists and template instance data.
+6. Web Browser displays playlist editor to Brand Manager.
+7. Brand Manager creates a new playlist or edits an existing one by adding/removing template instances and setting display order/duration.
+8. Web Browser sends playlist data (new or updated) to Playlist Management Service.
+9. Playlist Management Service validates input (check valid instances, non-empty playlist, no duplicates).
+10. Decision / alt fragment:
+   - If validation fails → return "error message" to Web Browser → show error to Brand Manager.
+   - If validation succeeds:
+     a. Playlist Management Service updates Database with the new/modified playlist.
+     b. Database confirms save.
+11. Playlist Management Service returns success message to Web Browser.
+12. Web Browser shows confirmation: “Playlist created/updated successfully.”
+Notes:
+- Show activation bars for all lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Lifelines arranged left-to-right: Brand Manager → Web Browser → Playlist Management Service → Database.
+Sử dụng AI(Prompt): Draw a UML Sequence Diagram for the use case UC-08 "Schedule Playlist" in the SmartMenu System.
+Actors/Objects:
+- Actor: Brand Manager
+- Web Browser (UI)
+- Schedule Management Service
+- Database
+- SmartTV Device (optional for push notification)
+Flow:
+1. Brand Manager logs into the system via Web Browser.
+2. Brand Manager navigates to "Schedule Playlist" module.
+3. Web Browser requests available playlists and devices from Schedule Management Service.
+4. Schedule Management Service queries Database for existing playlists and registered SmartTV devices.
+5. Database returns playlists and devices list.
+6. Web Browser displays scheduling form (select playlist, date/time, recurrence, target devices).
+7. Brand Manager enters scheduling details and submits.
+8. Web Browser sends scheduling request to Schedule Management Service.
+9. Schedule Management Service validates input (playlist exists, devices registered, no schedule conflicts).
+10. Decision / alt fragment:
+   - If validation fails → return "error message" to Web Browser → show error to Brand Manager.
+   - If validation succeeds:
+     a. Schedule Management Service creates a new schedule record in Database.
+     b. Database confirms save.
+     c. Schedule Management Service sends update/push notification to SmartTV Device(s).
+     d. SmartTV Device acknowledges update.
+11. Schedule Management Service returns success message to Web Browser.
+12. Web Browser shows confirmation: “Playlist scheduled successfully.”
+Notes:
+- Show activation bars on lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Include optional interaction with SmartTV Device for push notification.
+- Lifelines arranged left-to-right: Brand Manager → Web Browser → Schedule Management Service → Database → SmartTV Device.
+Sử dụng AI(Prompt): Draw a UML Sequence Diagram for the use case UC-09 "Preview & Publish Playlist" in the SmartMenu System.
+Actors/Objects:
+- Actor: Brand Manager / Store Staff
+- Web Browser (UI)
+- Playlist Management Service
+- Database
+- SmartTV Device(s)
+Flow:
+1. Brand Manager (or Store Staff) logs into the system via Web Browser.
+2. Brand Manager navigates to "Playlist Management" and selects a playlist to preview.
+3. Web Browser requests playlist details from Playlist Management Service.
+4. Playlist Management Service queries Database for playlist data and assets.
+5. Database returns playlist and template instance details.
+6. Web Browser renders a preview of the playlist for the Brand Manager.
+7. Brand Manager approves the playlist and clicks “Publish”.
+8. Web Browser sends publish request to Playlist Management Service.
+9. Playlist Management Service validates playlist status (must be complete and approved).
+10. Decision / alt fragment:
+   - If validation fails → Service returns error message → Web Browser shows error.
+   - If validation succeeds:
+     a. Playlist Management Service updates playlist status in Database (mark as Published).
+     b. Database confirms update.
+     c. Playlist Management Service sends playlist configuration and assets to SmartTV Device(s).
+     d. SmartTV Device(s) confirm receipt and display playlist.
+11. Playlist Management Service returns success message to Web Browser.
+12. Web Browser shows confirmation: “Playlist published successfully.”
+Notes:
+- Show activation bars on lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Show SmartTV Device receiving playlist as the final step.
+- Lifelines arranged left-to-right: Brand Manager → Web Browser → Playlist Management Service → Database → SmartTV Device(s).
+Sử dụng AI(Prompt): Draw a UML Sequence Diagram for the use case UC-10 "Real-Time Price Sync (POS)" in the SmartMenu System.
+Actors/Objects:
+- POS System (External)
+- Price Sync Service (SmartMenu)
+- Database
+- SmartTV Device(s)
+Flow:
+1. POS System sends price update (product_id, new_price) to Price Sync Service via API/webhook.
+2. Price Sync Service receives request and validates data (check product_id exists, price ≥ 0).
+3. Decision / alt fragment:
+   - If validation fails → Price Sync Service logs error and sends error response back to POS System.
+   - If validation succeeds:
+     a. Price Sync Service updates the product price in the Database.
+     b. Database confirms update.
+     c. Price Sync Service triggers live refresh notification to SmartTV Device(s).
+     d. SmartTV Device(s) fetch updated menu data from Database (or cache) and confirm update.
+4. Price Sync Service sends success response back to POS System.
+Notes:
+- Show activation bars on all lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Lifelines arranged left-to-right: POS System → Price Sync Service → Database → SmartTV Device(s).
+Sử dụng AI(Prompt): Draw a UML Sequence Diagram for the use case UC-11 "Stock Sync (Inventory System)" in the SmartMenu System.
+Actors/Objects:
+- Inventory System (External)
+- Stock Sync Service (SmartMenu)
+- Database
+- SmartTV Device(s)
+Flow:
+1. Inventory System sends stock update (product_id, availability_status) to Stock Sync Service via API/webhook.
+2. Stock Sync Service receives the update and validates data (check product_id exists, status value is valid).
+3. Decision / alt fragment:
+   - If validation fails → Stock Sync Service logs error and sends error response back to Inventory System.
+   - If validation succeeds:
+     a. Stock Sync Service updates product availability in the Database.
+     b. Database confirms update.
+     c. Stock Sync Service triggers notification to SmartTV Device(s).
+     d. SmartTV Device(s) fetch updated product list from Database (or cache) and confirm update.
+4. Stock Sync Service returns success response back to Inventory System.
+Notes:
+- Show activation bars on each lifeline.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Lifelines arranged left-to-right: Inventory System → Stock Sync Service → Database → SmartTV Device(s).
+Sử dụng AI(Prompt): Draw a UML Sequence Diagram for the use case UC-12 "View Reports & Analytics" in the SmartMenu System.
+Actors/Objects:
+- Actor: Administrator / Brand Manager
+- Web Browser (UI)
+- Reporting & Analytics Service
+- Database
+Flow:
+1. Administrator (or Brand Manager) logs into the system via Web Browser.
+2. Administrator navigates to the "Reports & Analytics" module.
+3. Web Browser sends request to Reporting & Analytics Service for data (e.g., sales, playlist performance, device usage).
+4. Reporting & Analytics Service queries Database for relevant data.
+5. Database returns report data (aggregated metrics, logs, analytics).
+6. Reporting & Analytics Service processes and formats data into charts, tables, or KPIs.
+7. Reporting & Analytics Service sends processed report to Web Browser.
+8. Web Browser displays reports and analytics dashboard to Administrator/Brand Manager.
+Optional:
+- Administrator applies filters (date range, store, device, playlist).
+- Web Browser sends filter criteria to Reporting & Analytics Service.
+- Reporting & Analytics Service re-queries Database and refreshes report.
+Notes:
+- Show activation bars for all lifelines.
+- Show optional loop fragment for applying filters and refreshing results.
+- Lifelines arranged left-to-right: Administrator → Web Browser → Reporting & Analytics Service → Database.
+Sử dụng AI(Prompt): Draw a UML Sequence Diagram for the use case UC-13 "Payment Integration" in the SmartMenu System.
+Actors/Objects:
+- Actor: Customer (via Web Browser / SmartMenu App)
+- Payment Service (SmartMenu)
+- Payment Gateway (External)
+- Database
+Flow:
+1. Customer selects items to order and proceeds to checkout on Web Browser.
+2. Web Browser sends payment request (order_id, amount, payment details) to Payment Service.
+3. Payment Service validates payment input (amount > 0, valid method, order exists).
+4. Decision / alt fragment:
+   - If validation fails → Payment Service returns error message to Web Browser → show error to Customer.
+   - If validation succeeds:
+     a. Payment Service forwards transaction details to Payment Gateway.
+     b. Payment Gateway processes payment with bank/issuer.
+     c. Payment Gateway returns result (Approved or Declined) to Payment Service.
+     d. If Approved → Payment Service updates order/payment status in Database.
+     e. Database confirms update.
+5. Payment Service returns transaction result to Web Browser.
+6. Web Browser displays confirmation (success or failure) to Customer.
+Notes:
+- Show activation bars on all lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Use alt fragment for [Payment Approved] vs [Payment Declined].
+- Lifelines arranged left-to-right: Customer → Web Browser → Payment Service → Payment Gateway → Database.
+Sử dụng AI(Prompt):  Draw a UML Sequence Diagram for the use case UC-14 "Audit & Error Logging" in
+Actors/Objects:
+- Actor: System Components (e.g., Authentication Service, Playlist Management Service, Payment Service, etc.)
+- Audit & Logging Service (SmartMenu)
+- Database (Audit/Error Logs)
+Flow:
+1. A System Component (e.g., Authentication Service or Payment Service) performs an operation (e.g., login attempt, playlist update, payment request).
+2. System Component sends an audit log request (action details, timestamp, user_id, status) to Audit & Logging Service.
+3. Audit & Logging Service validates log data (required fields, valid format).
+4. Decision / alt fragment:
+   - If validation fails → Audit & Logging Service rejects log and optionally returns error to System Component.
+   - If validation succeeds:
+     a. Audit & Logging Service inserts log entry into Audit/Error Log Database.
+     b. Database confirms save.
+5. Audit & Logging Service may generate alerts for critical errors (optional).
+6. System Component continues its main flow (independent of logging result).
+Notes:
+- Show activation bars on all lifelines.
+- Use alt fragment for [Validation fails] vs [Validation success].
+- Include optional note/fragment for “Generate Alerts” if error severity = High.
+- Lifelines arranged left-to-right: System Component → Audit & Logging Service → Database.
+III.1.2.
+ 
+Communication Diagram
+[Provide the Communication diagram(s) for the feature, see the sample below]
+UC-01: 
+Register Account
+UC-02 – User Login & Authentication
+UC-03 – Manage Brand/Store Information
+UC-04 – Create Template
+UC-05 – Manage Menu Items & Prices
+UC-06 – Create Template Instance
+UC-07 – Create & Edit Playlist
+UC-08 – Schedule Playlist
+UC-09 – Preview & Publish
+UC-10 – Real-Time Price Sync (POS)
+UC-11 – Stock Sync (Inventory)
+UC-12 – View Reports & Analytics
+UC-13 – Payment Integration (Optional)
+UC-14 – Audit & Error Logging
+III.2 State diagram 
+[Provide the State diagram(s) for the feature, see the sample below]
+1. Playlist Lifecycle
+prompt và sử dụng Mermaid để vẽ
+1.Playlist Lifecycle.
+Prompt: 
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> PendingApproval: Submit for review
+    PendingApproval --> Approved: Manager approves
+    PendingApproval --> Rejected: Manager rejects
+    Approved --> Published: Brand Manager schedules/publishes
+    Published --> Active: Playlist is displayed on Store Displays
+    Active --> Archived: Replaced or manually deactivated
+    Rejected --> Draft: Author revises playlist
+    Archived --> [*]
+2. Menu Template Lifecycle
+2.. Menu Template Lifecycle
+Prompt:
+stateDiagram-v2
+    [*] --> Designing
+    Designing --> UnderReview: Submit for QA check
+    InReview --> Approved: Template passes design validation
+    UnderReview --> Rejected: Design not accepted
+    Approved --> Activated: Template is used by Playlists
+    Activated --> Deprecated: Outdated by a new version
+    Rejected --> Designing: Designer makes revisions
+    Deprecated --> [*]
+3. Customer Order / Payment Lifecycle
+3. Customer Order / Payment Lifecycle
+Prompt: 
+stateDiagram-v2
+    title Order & Payment State Diagram - SmartMenu System
+    [*] --> Created
+    Created --> PendingPayment: Checkout started
+    PendingPayment --> Paid: Payment approved
+    PendingPayment --> Declined: Payment failed
+    Paid --> Confirmed: Verified by Store Staff
+    Confirmed --> Preparing: Order in preparation
+    Preparing --> Served: Delivered to customer
+    Served --> Completed: Transaction closed
+    Completed --> Refunded: Refund issued
+    Declined --> Cancelled: Payment cancelled
+    Cancelled --> [*]
+    Refunded --> [*]
+Product Item Lifecycle
+Prompt:
+stateDiagram-v2
+    title Product Item State Diagram - SmartMenu System
+    [*] --> Draft
+    Draft --> UnderReview: Submit for QA
+    UnderReview --> Approved: Validated by Manager
+    UnderReview --> Rejected: Failed validation
+    Approved --> Active: Visible on Menu Display
+    Active --> OutOfStock: Inventory empty
+    Active --> Disabled: Hidden manually by Admin
+    Disabled --> Active: Re-enabled manually
+    OutOfStock --> Restocked: Inventory replenished
+    Restocked --> Active
+    Active --> Archived: Product discontinued
+    Archived --> [*]
+IV. Design specification
+IV.1 Integrated Communication Diagrams 
+Prompt AI:
+Draw an Integrated Communication Diagram for the **SmartMenu System**.
+Actors:
+- Administrator
+- Brand Manager
+- Store Staff
+- SmartTV Display
+- POS System (External)
+- Inventory System (External)
+- Payment Gateway (External)
+Objects/Modules (Lifelines):
+- Web Frontend (SmartMenu Web UI)
+- Authentication Service
+- Template Management Service
+- Menu Management Service
+- Playlist Management Service
+- Schedule Management Service
+- Device Service (SmartTV)
+- POS API
+- Inventory API
+- Payment Gateway API
+- Audit & Logging Service
+- Database
+Diagram Sections:
+1. **User Interactions**
+   - Administrator / Brand Manager logs in via Web Frontend → Authentication Service → Database.
+   - Brand Manager uploads templates or menu data → Template/Menu Management Services → Database.
+   - Brand Manager creates & edits playlists → Playlist Management Service → Database.
+   - Brand Manager schedules playlists → Schedule Management Service → Device Service (SmartTV).
+   - System pushes content to SmartTV displays in real time.
+   - Brand Manager or Store Staff previews and publishes playlists.
+   - POS and Inventory Systems send live updates (prices, stock) → POS API / Inventory API → Database → Device Service refresh display.
+   - Payment Gateway handles transactions when required.
+   - All actions are logged → Audit & Logging Service → Database.
+2. **Admin Monitoring**
+   - Administrator views analytics and logs → Web Frontend → Audit & Logging Service → Database.
+   - Admin monitors synchronization and device health through Dashboard → Device Service / APIs → Database.
+Style:
+- Use vertical lifelines for each actor and module.
+- Show horizontal arrows for messages (e.g., “login”, “update price”, “sync playlist”, “process payment”).
+- Group two interaction zones: 
+  - **User Interactions**
+  - **Admin Monitoring**
+- Label the top title: **Integrated Communication Diagram – SmartMenu System**
+IV.2 System High-Level Design
+Prompt AI:
+Draw a System High-Level Design Diagram for the SmartMenu System.
+Include the following layers and components:
+1. **Frontend Layer:**
+   - SmartMenu Web (used by Administrator, Brand Manager, Store Staff)
+   - SmartTV Display (for customers)
+2. **Application Layer:**
+   - Authentication Service
+   - Template Management Service
+   - Menu Management Service
+   - Playlist Management Service
+   - Schedule Management Service
+   - Reporting & Analytics Service
+   - Audit & Logging Service
+3. **Integration Layer:**
+   - POS Integration Service
+   - Inventory Integration Service
+   - Payment Integration Service
+4. **Data Layer:**
+   - Central Database
+   - File Storage / Cloud Repository
+5. **External Systems:**
+   - POS System
+   - Inventory System
+   - Payment Gateway (ZaloPay or Stripe)
+Connections:
+- Frontend communicates with Application Layer via RESTful APIs.
+- Application Layer interacts with Database and File Storage.
+- Integration Layer connects Application Layer to external systems.
+- SmartTV Display retrieves published playlists from Schedule/Playlist Services.
+- Reporting and Logging Services provide data to Admin dashboards.
+Style:
+- Organize horizontally by layers (top: Frontend → bottom: Database).
+- Use clear labeled boxes for each module.
+- Use arrows to show communication flows (→).
+- Title: **System High-Level Design – SmartMenu System**
+(Vẽ theo hình mẫu)
+IV.3 Component and Package Diagram
+IV.3.1 Component Diagram
+Sample
+Prompt AI:
+Draw a UML Component Diagram for the SmartMenu System.
+Include these main components grouped by layers:
+1. **Presentation Layer:**
+   - SmartMenu Web UI (for Administrator, Brand Manager, Store Staff)
+   - SmartTV Display (for end users)
+2. **Application Layer:**
+   - Authentication Component
+   - Template Management Component
+   - Menu Management Component
+   - Playlist Management Component
+   - Schedule Management Component
+   - Reporting & Analytics Component
+   - Audit & Logging Component
+3. **Integration Layer:**
+   - POS API Adapter
+   - Inventory API Adapter
+   - Payment Gateway Adapter
+4. **Data Layer:**
+   - Database Component
+   - File Storage Component
+Dependencies:
+- Web UI depends on Application Layer components via REST APIs.
+- SmartTV Display depends on Playlist and Schedule components.
+- Application Layer components depend on Database and File Storage.
+- Integration Layer components connect Application Layer with external systems (POS, Inventory, Payment).
+- Audit & Logging Component records actions for all components.
+Style:
+- Use component symbols (rectangle with two side tabs).
+- Label dependencies with “<<REST API>>” or “<<Data Access>>”.
+- Title: **SmartMenu System – Component Diagram**
+(theo như hình mẫu này) 
+IV.3.1 . Package Diagram
+[Provide the package diagram for each sub-system. The content of this section including the overall package diagram, the explanation, package and class naming conventions in each package. Please see the sample & description table format below (
+please note: package names don’t follow Java package naming convention yet
+)]
+Package descriptions
+No
+Package
+Description
+01
+auth
+Handles user authentication, authorization, and session management. This package ensures that only authorized users (Admin, Brand Manager, Store Staff) can access specific features of the SmartMenu system
+02
+template
+Manages menu template creation and editing. Includes logic for saving template layouts, images, and reusable menu designs used to build playlists
+03
+menu
+Responsible for managing menu items, categories, and prices. Provides CRUD operations for products and supports integration with the POS system for real-time price synchronization
+04
+playlist
+Manages playlist creation, editing, and publishing. Combines templates and menu items into ordered sequences for SmartTV display.
+05
+schedule
+Handles scheduling of playlists across devices and stores. Ensures playlists are displayed at correct times (e.g., breakfast/lunch/dinner) and avoids overlapping conflicts
+06
+device
+Controls device registration, monitoring, and synchronization. Manages communication between SmartMenu Server and SmartTV displays
+07
+report
+Generates reports and analytics dashboards for administrators and managers, including device status, update history, and performance metrics
+08
+integration.pos
+Provides an adapter for POS systems. Responsible for receiving price updates and transaction data to keep SmartMenu synchronized with real-time sales information.
+09
+integration.inventory
+Connects to the Inventory system to retrieve product stock levels. Automatically hides or marks unavailable items in the SmartMenu display
+10
+integration.payment
+Integrates with payment gateways (e.g., ZaloPay, Stripe). Handles payment transactions for paid features or add-on campaigns in the system
+11
+logging
+Records all administrative actions, system errors, and synchronization events. Supports error tracking, audit trails, and system monitoring for compliance.
+12
+data
+Provides data access and persistence logic. Includes repositories, database connection management, and file storage operations for images and templates.
+IV.4 Class diagram 
+[This part presents the class diagram for the relevant feature]
+Prompt AI:
+Draw a complete UML Class Diagram for the SmartMenu System following these rules and scope.
+Notation: show classes with key attributes, main operations (only representative), interfaces, inheritance, associations with multiplicities, and composition/aggregation where noted. Group classes by package as labeled stereotypes.
+Packages (match system design):
+«auth», «template», «menu», «playlist», «schedule», «device», «report», «integration.pos», «integration.inventory», «integration.payment», «logging», «data».
+Base & Shared
+BaseEntity(id: PK, created_at, updated_at, status)
+IRepository<T> (interface)
+IService (interface)
+CacheService(get(key), set(key,value,ttl), invalidate(key))
+auth
+User(user_id: PK, full_name, email, password_hash, role_id: FK→Role, last_login, is_active)
+Role(role_id: PK, role_name, permissions_json)
+AuthService: login(email,pw), issueToken(user), validateToken(token)
+UserRepository: implements IRepository<User>
+Relations: User *..1 Role; AuthService → UserRepository (uses).
+template
+MenuTemplate(template_id: PK, name, layout_json, metadata_json, created_by: FK→User)
+TemplateInstance(instance_id: PK, template_id: FK→MenuTemplate, name, data_json, version, state) ■composition■ MenuTemplate 1 ◼─ * TemplateInstance
+TemplateService: createTemplate(), update(), createInstance()
+TemplateRepository for both entities.
+menu
+Category(category_id: PK, category_name)
+Product(product_id: PK, sku: unique, name, description, base_price, image_url, availability, category_id: FK→Category)
+MenuService: addProduct(), editProduct(), bulkImport(csv), validateSku()
+ProductRepository, CategoryRepository
+Relations: Product *..1 Category.
+playlist
+Playlist(playlist_id: PK, name, description, created_by: FK→User, status)
+PlaylistItem(playlist_item_id: PK, playlist_id: FK→Playlist, instance_id: FK→TemplateInstance, display_order, duration_sec)
+PlaylistService: create(), edit(), validate(), publish(targetDevices)
+PlaylistRepository, PlaylistItemRepository
+Relations: Playlist 1 ── * PlaylistItem; PlaylistItem *..1 TemplateInstance; User 1 ── * Playlist (created_by).
+schedule
+Schedule(schedule_id: PK, playlist_id: FK→Playlist, device_id: FK→Device, start_time, end_time, recurrence, priority)
+ScheduleService: schedule(), detectConflicts(), resolveByPriority()
+ScheduleRepository
+Relations: Schedule *..1 Playlist; Schedule *..1 Device.
+device
+Store(store_id: PK, store_name, address, manager_id: FK→User)
+Device(device_id: PK, store_id: FK→Store, identifier, status, last_seen_at)
+DeviceService: register(), pushConfig(), healthCheck()
+StoreRepository, DeviceRepository
+Relations: Store 1 ── * Device; User 1 ── * Store (manager).
+report
+ReportService: getDashboard(), filter(range,store,device)
+integration.pos
+POSAdapter(interface): pushPrice(product), receivePriceUpdate()
+PriceSyncService: validatePrice(), applyUpdate()
+Relations: PriceSyncService ▷ POSAdapter (uses).
+integration.inventory
+InventoryAdapter(interface): receiveStockUpdate()
+StockSyncService: applyAvailability()
+integration.payment (optional)
+PaymentService: createIntent(order_id, amount), handleCallback()
+PaymentGatewayAdapter(interface)
+PaymentIntent(intent_id: PK, order_id, amount, currency, status, gateway_txn_id)
+Relations: PaymentService ▷ PaymentGatewayAdapter; PaymentService 1 ── * PaymentIntent.
+logging
+AuditLog(log_id: PK, actor_id: FK→User, action, entity_type, entity_id, severity, details_json, created_at)
+LoggingService: record(), alertOnCritical()
+Relations: User 1 ── * AuditLog.
+data
+DbContext/UnitOfWork: repositories(), beginTx(), commit(), rollback()
+All repositories depend on DbContext. Services depend on repositories. Controllers (implicit) depend on services.
+General constraints to show
+SKU unique, price ≥ 0; schedule conflict prevention; only Approved playlists are publishable; device time sync assumption.
+Mark composition between MenuTemplate→TemplateInstance; use multiplicities on all associations.
+Styling: clear groups by package, show interfaces with «interface», use solid lines for associations, open diamonds for aggregations, black diamonds for compositions, and arrows for dependencies.
+Output: single, readable diagram.
+IV.5 Database Design
+[Provide the tables relationship like example below – following MySQL database naming convention]
+V. Implementation 
+V.1 Map architecture to the structure of the project 
+1. Overview of the Chosen Architecture
+Architectural Style:
+ The SmartMenu system follows a 
+Layered Architecture combined with the MVC (Model–View–Controller) pattern
+ — the most common design approach in .NET web applications.
+ This style separates the system into clearly defined layers, where each layer has its own responsibilities:
+Presentation Layer (View/UI):
+ Provides interfaces for users (Administrators, Brand Managers, Store Staff) via ASP.NET MVC Razor Pages or Views.
+Business Logic Layer (BLL):
+ Contains application logic, validation rules, and service coordination for each module (e.g., Playlist, Template, Device, Schedule).
+Data Access Layer (DAL):
+ Responsible for communication with the database through Entity Framework Core, handling CRUD operations.
+Database Layer:
+ Stores system data including users, templates, playlists, products, and device schedules.
+Reason for Selection:
+Maintainability:
+ Each layer is modular, allowing developers to modify UI or database logic independently without affecting other layers.
+Scalability:
+ The architecture supports scaling individual components (e.g., APIs, data services) without redesigning the entire system.
+Reusability:
+ Core business logic and data models can be reused across different interfaces (Web Admin, SmartTV App, or Mobile).
+Testability:
+ Unit tests can target individual layers, particularly the BLL and DAL.
+Alignment with .NET MVC:
+ ASP.NET Core naturally enforces separation of concerns through its MVC structure and dependency injection support.
+2. Mapping to Project Structure
+V.2 Map Class Diagram and Interaction Diagram to Code
+ARCHITECTURE PATTERNS
+1. Layered (N-Tier) Architecture – ASP.NET Core MVC
+Controller Layer:
+ Handles HTTP requests and routing (e.g., 
+PlaylistController.cs
+, 
+TemplateController.cs
+).
+Service Layer: Contains business logic and validation (e.g., 
+PlaylistService.cs
+, 
+MenuService.cs
+).
+Repository Layer: Manages data access via EF Core repositories (e.g., 
+PlaylistRepository.cs
+, 
+DeviceRepository.cs
+).
+Entity Layer: Defines data models (
+Playlist.cs
+, 
+Product.cs
+, 
+Schedule.cs
+).
+ Purpose: Separates UI, business logic, and data concerns to ensure maintainability and testability.
+2. Modular Architecture
+Organized by functional modules: 
+auth
+, 
+menu
+, 
+playlist
+, 
+schedule
+, 
+device
+, 
+report
+, 
+integration
+.
+Each module includes Controller, Service, Repository, and Entity folders.
+Promotes loose coupling and high cohesion between functional features.
+Example folder:
+3. Service-Oriented Layer (Internal APIs)
+Each major subsystem (Playlist, POS Integration, Logging, etc.) exposes its own internal REST endpoints.
+Enables asynchronous synchronization between SmartMenu Web, POS System, and SmartTV Display.
+Advantage: Can evolve toward Microservices or external integration without changing the core codebase.
+4. Multi-Database Architecture
+SQL Server:
+ Main relational data (Users, Templates, Playlists, Devices).
+SQLite (optional): Lightweight local storage for SmartTV caching.
+Redis (optional): Caching layer for real-time updates and session tracking.
+DESIGN PATTERNS
+I. Creational Patterns
+1. Singleton Pattern
+Ensures that services like 
+PlaylistService
+ or 
+POSSyncService
+ are created only once via .NET Dependency Injection (DI).
+2. Factory Pattern
+Used for creating database contexts and external API clients dynamically (POS, Payment Gateway).
+II. Behavioral Patterns
+1. Observer Pattern
+Implements real-time synchronization between SmartMenu and SmartTV devices via SignalR.
+When menu data changes, all connected SmartTVs are notified immediately.
+2. Chain of Responsibility Pattern
+Used in Global Error Handling to process exceptions step by step.
+3. Strategy Pattern
+Used for Authentication Strategies and Playlist Scheduling Rules.
+III. Structural Patterns
+1. Repository Pattern
+Implements data abstraction between Business Logic and Database Layer.
+2. MVC Controller–Service Mapping
+Example: from UC-07 "Create & Edit Playlist"
+VI. Applying Alternative Architecture Patterns
+VI.1 Applying the 
+Applying the Service-Oriented Architecture (SOA) architecture
+Students must provide:
+Problem Identification
+The system grows to support multiple retail branches, menu variants, and integrations with external POS systems, it begins to show limitations in several non-functional requirements, especially NF-05 (Reusability), NF-06 (Scalability), NF-07 (Maintainability), and NF-08 (Modularity).
+NF-05: Reusability:
+Aspect
+Description
+Service APIs
+Standardized REST and gRPC interfaces for communication between services
+Cross-Platform Access
+Services accessible from web, mobile, and partner applications
+Component Composition
+New applications can be composed using existing service APIs
+Shared Libraries
+Common utilities (e.g., logging, authentication) extracted into reusable libraries
+NF-06: Scalability:
+Aspect
+Description
+Independent Scaling
+Each service scales independently based on usage patterns
+Resource Optimization
+Heavy-load services (e.g., Display Sync) deployed on high-compute nodes
+Geographic Distribution
+Regional deployments for faster access across branches
+Auto-Scaling
+Kubernetes HPA for automatic horizontal scaling
+NF-07: Maintainability:
+Aspect
+Description
+Team Independence
+Each service owned by a separate development team
+Technology Choices
+Teams can select optimal technologies (e.g., Node.js for Display, .NET for API)
+Isolated Deployments
+Services can be deployed or rolled back independently
+Smaller Codebases
+Each service focuses on a single domain, improving readability and maintainability
+NF-08: Modularity:
+Aspect
+Description
+Loose Coupling
+Services communicate via RESTful or asynchronous events
+High Cohesion
+Each service represents one cohesive business function
+Clear Boundaries
+Domain-aligned separation (Menu, Display, POS Integration, Order)
+Event-Driven
+Event bus (e.g., RabbitMQ/Kafka) decouples service interactions
+Supporting Diagrams
+Deployment Diagram:
+Updated Class Diagram:
+VI.2 Applying Service Discovery Pattern in the service-oriented architecture 
+ Students must provide:
+Problem & Requirement
+Manual updates required whenever a new service instance is deployed.
+Difficulty in 
+horizontal scaling
+ due to static IPs.
+No 
+automatic health checks
+ or service status tracking.
+Increased risk of misconfiguration across multiple environments (development, testing, production).
+Service Discovery-Based Solution
+ 
+Each service registers itself with a central Service Registry (e.g., Consul, Eureka, or Kubernetes DNS) upon startup.
+Other services query the registry to obtain up-to-date network locations of required services.
+The registry continuously monitors service health and removes failed instances automatically.
+Integrated with load balancing to distribute incoming requests evenly among available instances.
+Supporting Diagrams
+Component Diagram:
+Updated Class Diagram:

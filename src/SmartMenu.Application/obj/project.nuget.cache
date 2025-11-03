@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "cn1GBUqdnZg=",
+  "success": true,
+  "projectFilePath": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Application\\SmartMenu.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.10\\microsoft.extensions.dependencyinjection.abstractions.9.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}

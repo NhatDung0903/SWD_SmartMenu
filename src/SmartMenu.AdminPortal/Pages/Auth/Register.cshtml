@@ -1,0 +1,95 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Auth.RegisterModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký tài khoản - SmartMenu Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-wrapper">
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div class="brand-badge mb-3">SM</div>
+            <h1 class="mb-2">Tạo tài khoản SmartMenu</h1>
+            <p class="mb-0">Điền thông tin bên dưới để truy cập hệ thống quản trị.</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+        {
+            <div class="alert alert-success">@Model.SuccessMessage</div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger">@Model.ErrorMessage</div>
+        }
+
+        @if ((Model.RoleOptions?.Count ?? 0) == 0)
+        {
+            <div class="alert alert-warning text-start">Xin lỗi, hiện chưa có vai trò nào cho phép tự đăng ký.</div>
+        }
+        else
+        {
+            <form method="post" class="row g-3">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="col-12">
+                    <label asp-for="Input.FullName" class="form-label"></label>
+                    <input asp-for="Input.FullName" class="form-control" placeholder="Nguyễn Văn A" autocomplete="name" />
+                    <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" autocomplete="email" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Input.Password" class="form-label"></label>
+                    <input asp-for="Input.Password" type="password" class="form-control" placeholder="••••••••" autocomplete="new-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Input.ConfirmPassword" class="form-label"></label>
+                    <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="••••••••" autocomplete="new-password" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Input.RoleId" class="form-label"></label>
+                    <select asp-for="Input.RoleId" class="form-select" asp-items="Model.RoleOptions"></select>
+                    <span asp-validation-for="Input.RoleId" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-primary py-2">Đăng ký</button>
+                </div>
+            </form>
+        }
+
+        <div class="text-center mt-4">
+            <span class="text-muted">Đã có tài khoản?</span>
+            <a asp-page="Login" class="fw-semibold">Đăng nhập</a>
+        </div>
+
+        <footer class="text-muted mt-4" style="font-size:0.85rem;">
+            © @DateTime.UtcNow.Year SmartMenu Platform
+        </footer>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>
+

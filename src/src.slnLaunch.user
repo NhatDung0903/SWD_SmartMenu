@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SmartMenu.Api\\SmartMenu.Api.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

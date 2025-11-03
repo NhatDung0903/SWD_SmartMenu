@@ -1,0 +1,11 @@
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\bin\Debug\net8.0\SmartMenu.Domain.deps.json
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\bin\Debug\net8.0\SmartMenu.Domain.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\bin\Debug\net8.0\SmartMenu.Domain.pdb
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\SmartMenu.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\SmartMenu.Domain.AssemblyInfoInputs.cache
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\SmartMenu.Domain.AssemblyInfo.cs
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\SmartMenu.Domain.csproj.CoreCompileInputs.cache
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\SmartMenu.Domain.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\refint\SmartMenu.Domain.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\SmartMenu.Domain.pdb
+D:\NhatDung\SmartMenu\src\SmartMenu.Domain\obj\Debug\net8.0\ref\SmartMenu.Domain.dll

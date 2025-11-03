@@ -1,0 +1,36 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Products.ImportModel
+@{
+    ViewData["Title"] = "Nhập sản phẩm";
+    ViewData["Subtitle"] = "Cập nhật hàng loạt sản phẩm từ tệp CSV";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Nhập dữ liệu hàng loạt</h2>
+            <span class="text-muted">Tải lên tệp CSV với các cột: <code>sku,name,category,price,description</code></span>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="row g-4">
+        @Html.AntiForgeryToken()
+        <div class="col-12">
+            <label for="csvFile" class="form-label">Tệp CSV</label>
+            <input type="file" id="csvFile" name="CsvFile" class="form-control" accept=".csv" />
+        </div>
+        <div class="col-12 d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-outline-primary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Tải lên</button>
+        </div>
+    </form>
+
+    @if (TempData["ImportSuccess"] is string message)
+    {
+        <div class="alert alert-success mt-4">@message</div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

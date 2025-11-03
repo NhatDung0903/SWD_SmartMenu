@@ -1,0 +1,96 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Categories.IndexModel
+@{
+    ViewData["Title"] = "Danh mục";
+    ViewData["Subtitle"] = "Phân nhóm sản phẩm theo từng bộ thực đơn";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Thêm danh mục</h2>
+            <span class="text-muted">Tạo mới hoặc cập nhật nhóm cho sản phẩm của bạn</span>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="p-3 border rounded-3">
+                <form method="post" asp-page-handler="Create" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="col-12">
+                        <label asp-for="Input.Name" class="form-label"></label>
+                        <input asp-for="Input.Name" class="form-control" />
+                        <span asp-validation-for="Input.Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary">Tạo mới</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="p-3 border rounded-3">
+                <form method="post" asp-page-handler="Update" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="col-12">
+                        <label class="form-label" for="categorySelect">Chọn danh mục</label>
+                        <select id="categorySelect" class="form-select" name="Input.Id" onchange="document.getElementById('editCategoryName').value=this.options[this.selectedIndex].dataset.name">
+                            <option value="">-- chọn danh mục --</option>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.Id" data-name="@category.Name">@category.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="editCategoryName">Tên mới</label>
+                        <input id="editCategoryName" name="Input.Name" class="form-control" />
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-outline-primary">Cập nhật</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Danh mục hiện có</h2>
+            <span class="text-muted">@Model.Categories.Count danh mục</span>
+        </div>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tên danh mục</th>
+                <th>Mã định danh</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var category in Model.Categories)
+        {
+            <tr>
+                <td><strong>@category.Name</strong></td>
+                <td class="text-muted small">@category.Id</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const categorySelect = document.getElementById('categorySelect');
+        const editNameInput = document.getElementById('editCategoryName');
+        if (categorySelect && editNameInput && categorySelect.value && !editNameInput.value) {
+            const option = categorySelect.options[categorySelect.selectedIndex];
+            if (option && option.dataset.name) {
+                editNameInput.value = option.dataset.name;
+            }
+        }
+    </script>
+}

@@ -1,0 +1,44 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Templates.CreateModel
+@{
+    ViewData["Title"] = "Tạo mẫu mới";
+    ViewData["Subtitle"] = "Xây dựng bố cục có thể tái sử dụng trong các danh sách phát";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Tạo mẫu</h2>
+            <span class="text-muted">Định nghĩa cấu trúc bố cục và thông tin metadata liên quan</span>
+        </div>
+    </div>
+
+    <form method="post" class="row g-4">
+        @Html.AntiForgeryToken()
+        <div class="col-12">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.LayoutJson" class="form-label">JSON bố cục</label>
+            <textarea asp-for="Input.LayoutJson" class="form-control" rows="7" spellcheck="false"></textarea>
+            <span asp-validation-for="Input.LayoutJson" class="text-danger"></span>
+            <small class="text-muted">Mô tả cấu trúc khu vực hiển thị, kiểu chữ, vùng chứa media…</small>
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.MetadataJson" class="form-label">JSON metadata</label>
+            <textarea asp-for="Input.MetadataJson" class="form-control" rows="5" spellcheck="false"></textarea>
+            <span asp-validation-for="Input.MetadataJson" class="text-danger"></span>
+            <small class="text-muted">Các thẻ tùy chọn như chủ đề, hiệu ứng, thiết bị hỗ trợ hiển thị.</small>
+        </div>
+        <div class="col-12 d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-outline-primary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu mẫu</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

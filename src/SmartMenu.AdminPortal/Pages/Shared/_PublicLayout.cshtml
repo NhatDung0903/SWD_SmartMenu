@@ -1,0 +1,38 @@
+@{
+    var title = ViewData["Title"] ?? "SmartMenu Experience";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - SmartMenu</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body style="background: var(--sm-bg);">
+    <header class="py-4 mb-4 border-bottom bg-white shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-badge">SM</div>
+                <div>
+                    <h1 class="h5 mb-0">SmartMenu Ordering</h1>
+                    <small class="text-muted">Khám phá và đặt món nhanh chóng</small>
+                </div>
+            </div>
+            <a class="btn btn-outline-primary" asp-page="/Auth/Login">Đăng nhập quản trị</a>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="text-center text-muted py-4 border-top">
+        © @DateTime.UtcNow.Year SmartMenu Platform
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,174 @@
+﻿@page "{id:guid}"
+@model SmartMenu.AdminPortal.Pages.Templates.InstancesModel
+@{
+    ViewData["Title"] = "Phiên bản mẫu";
+    ViewData["Subtitle"] = Model.Template is null ? "Không tìm thấy mẫu" : $"Quản lý phiên bản cho {Model.Template.Name}";
+    string Badge(string state) => state?.ToLower() switch
+    {
+        "draft" => "tag status-draft",
+        "ready" => "tag status-ready",
+        "approved" => "tag status-published",
+        "archived" => "tag status-archived",
+        _ => "tag"
+    };
+    string BadgeLabel(string state) => state?.ToLower() switch
+    {
+        "draft" => "Bản nháp",
+        "ready" => "Sẵn sàng",
+        "approved" => "Đã duyệt",
+        "archived" => "Đã lưu trữ",
+        _ => state ?? string.Empty
+    };
+}
+
+@if (Model.Template is null)
+{
+    <div class="surface-card">
+        <div class="alert alert-danger mb-0">Không tìm thấy mẫu.</div>
+    </div>
+}
+else
+{
+    <div class="surface-card">
+        <div class="surface-card-header">
+            <div>
+                <h2>@Model.Template.Name</h2>
+                <span class="text-muted">Tạo và quản lý các phiên bản sẵn sàng phát hành</span>
+            </div>
+            <a asp-page="Index" class="btn btn-outline-primary">Quay lại danh sách mẫu</a>
+        </div>
+
+        <form method="post" asp-page-handler="Create" class="row g-4">
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label asp-for="Input.Name" class="form-label"></label>
+                <input asp-for="Input.Name" class="form-control" />
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Input.Version" class="form-label"></label>
+                <input asp-for="Input.Version" class="form-control" />
+                <span asp-validation-for="Input.Version" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Input.State" class="form-label"></label>
+                <select asp-for="Input.State" class="form-select">
+                    <option value="Draft">Bản nháp</option>
+                    <option value="Ready">Sẵn sàng</option>
+                    <option value="Approved">Đã duyệt</option>
+                    <option value="Archived">Đã lưu trữ</option>
+                </select>
+                <span asp-validation-for="Input.State" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.DataJson" class="form-label"></label>
+                <textarea asp-for="Input.DataJson" class="form-control" rows="6" spellcheck="false"></textarea>
+                <span asp-validation-for="Input.DataJson" class="text-danger"></span>
+                <small class="text-muted">Khai báo dữ liệu liên kết tới SKU sản phẩm và các điểm nội dung.</small>
+            </div>
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary">Tạo phiên bản</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="surface-card">
+        <div class="surface-card-header">
+            <div>
+                <h2>Danh sách phiên bản</h2>
+                <span class="text-muted">@Model.Instances.Count phiên bản</span>
+            </div>
+        </div>
+
+        @if (!Model.Instances.Any())
+        {
+            <div class="alert alert-info mb-0">Chưa có phiên bản nào được tạo.</div>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Tên</th>
+                        <th>Phiên bản</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var instance in Model.Instances)
+                {
+                    <tr>
+                        <td>
+                            <strong>@instance.Name</strong>
+                            <div class="text-muted small">Cập nhật @instance.UpdatedAt.ToLocalTime().ToString("g")</div>
+                        </td>
+                        <td>@instance.Version</td>
+                        <td><span class="@Badge(instance.State)">@BadgeLabel(instance.State)</span></td>
+                        <td class="text-end">
+                            <form method="post" asp-page-handler="Preview" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="previewInstanceId" value="@instance.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Xem trước</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    @if (Model.Preview is not null)
+    {
+        <div class="surface-card">
+            <div class="surface-card-header">
+                <div>
+                    <h2>Bản xem trước</h2>
+                    <span class="text-muted">Dữ liệu và sản phẩm đã ánh xạ cho phiên bản @Model.Preview.InstanceId</span>
+                </div>
+            </div>
+            <div class="mb-4">
+                <h6 class="fw-semibold">JSON bố cục</h6>
+                <pre class="bg-light p-3 border rounded" style="white-space: pre-wrap;">@Model.Preview.LayoutJson</pre>
+            </div>
+            <div class="mb-4">
+                <h6 class="fw-semibold">JSON dữ liệu</h6>
+                <pre class="bg-light p-3 border rounded" style="white-space: pre-wrap;">@Model.Preview.DataJson</pre>
+            </div>
+            <div>
+                <h6 class="fw-semibold">Thông tin sản phẩm đã ánh xạ</h6>
+                @if (!Model.Preview.Products.Any())
+                {
+                    <p class="text-muted">Không có sản phẩm nào được tham chiếu trong phiên bản này.</p>
+                }
+                else
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Tên</th>
+                                <th class="text-end">Giá</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var product in Model.Preview.Products)
+                        {
+                            <tr>
+                                <td>@product.Sku</td>
+                                <td>@product.Name</td>
+                                <td class="text-end">@product.Price.ToString("C")</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    }
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

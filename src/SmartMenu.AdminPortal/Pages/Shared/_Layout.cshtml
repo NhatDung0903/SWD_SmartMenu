@@ -1,0 +1,78 @@
+﻿@using SmartMenu.AdminPortal.Services
+@inject IAccessTokenStore TokenStore
+@{
+    var currentPage = (string?)ViewContext.RouteData.Values["page"] ?? string.Empty;
+    var menu = new[]
+    {
+        new { Title = "Thư viện mẫu", Page = "/Templates/Index", Icon = "M3 12l2-2 4 4 8-8 2 2-10 10z" },
+        new { Title = "Danh mục", Page = "/Categories/Index", Icon = "M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" },
+        new { Title = "Sản phẩm", Page = "/Products/Index", Icon = "M7 4h10l1 3H6l1-3zm-2 5h14v11H5V9zm6 2v7h2v-7h-2z" },
+        new { Title = "Danh sách phát", Page = "/Playlists/Index", Icon = "M6 5h4v14H6zm8 0h4v14h-4z" }
+    };
+    var isAuthenticated = !string.IsNullOrWhiteSpace(TokenStore.GetToken());
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SmartMenu Quản trị</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SmartMenu.AdminPortal.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <a class="brand" asp-page="/Templates/Index">
+                <span class="icon">SM</span>
+                <span>SmartMenu Quản trị</span>
+            </a>
+            <nav>
+                <ul class="app-nav">
+                    @foreach (var item in menu)
+                    {
+                        var active = currentPage.Equals(item.Page, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+                        <li>
+                            <a class="@active" asp-page="@item.Page">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="@item.Icon"></path></svg>
+                                <span>@item.Title</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+            <div class="mt-auto pt-4">
+                @if (!isAuthenticated)
+                {
+                    <a class="btn btn-outline-light w-100" asp-page="/Auth/Login">Đăng nhập</a>
+                }
+                else
+                {
+                    <form asp-page="/Auth/Logout" method="post" class="d-grid">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-light">Đăng xuất</button>
+                    </form>
+                }
+            </div>
+        </aside>
+        <div class="app-main">
+            <div class="app-topbar">
+                <h1>@(ViewData["Title"] ?? "Bảng điều khiển")</h1>
+                <p>@(ViewData["Subtitle"] ?? "Quản lý nội dung và lịch phát SmartMenu")</p>
+            </div>
+            <div class="app-content">
+                @RenderBody()
+            </div>
+            <footer class="app-footer">
+                &copy; @DateTime.UtcNow.Year Nền tảng Quản trị SmartMenu
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

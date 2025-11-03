@@ -1,0 +1,134 @@
+﻿@page "{id:guid}"
+@model SmartMenu.AdminPortal.Pages.Playlists.ItemsModel
+@{
+    ViewData["Title"] = "Nội dung danh sách phát";
+}
+
+@if (Model.Playlist is null)
+{
+    <div class="alert alert-danger">Không tìm thấy danh sách phát.</div>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="display-6">@Model.Playlist.Name</h1>
+            <p class="text-muted mb-0">Quản lý nội dung và thứ tự phát.</p>
+        </div>
+        <a asp-page="Index" class="btn btn-outline-secondary">Quay lại danh sách phát</a>
+    </div>
+
+    @if (TempData["PlaylistItemsUpdated"] is bool)
+    {
+        <div class="alert alert-success">Đã cập nhật nội dung danh sách phát.</div>
+    }
+
+    <form method="post" class="card">
+        @Html.AntiForgeryToken()
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Chỉnh sửa nội dung</span>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="add-row">Thêm nội dung</button>
+        </div>
+        <div class="card-body">
+            <table class="table table-sm" id="items-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Phiên bản mẫu</th>
+                        <th style="width: 15%;">Thứ tự</th>
+                        <th style="width: 15%;">Thời lượng (giây)</th>
+                        <th style="width: 10%;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @for (var i = 0; i < Model.Input.Items.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <select asp-for="Input.Items[@i].TemplateInstanceId" class="form-select" asp-items="@(new SelectList(Model.InstanceOptions, nameof(TemplateInstanceOption.InstanceId), nameof(TemplateInstanceOption.DisplayName), Model.Input.Items[i].TemplateInstanceId))"></select>
+                            <span asp-validation-for="Input.Items[@i].TemplateInstanceId" class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input asp-for="Input.Items[@i].Order" class="form-control" />
+                            <span asp-validation-for="Input.Items[@i].Order" class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input asp-for="Input.Items[@i].DurationSeconds" class="form-control" />
+                            <span asp-validation-for="Input.Items[@i].DurationSeconds" class="text-danger"></span>
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-danger remove-row">Xóa</button>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Input.Items.Any())
+                {
+                    <tr>
+                <td>
+                    <select name="Input.Items[0].TemplateInstanceId" class="form-select" asp-items="@(new SelectList(Model.InstanceOptions, nameof(TemplateInstanceOption.InstanceId), nameof(TemplateInstanceOption.DisplayName)))"></select>
+                        </td>
+                        <td>
+                            <input name="Input.Items[0].Order" class="form-control" value="1" />
+                        </td>
+                        <td>
+                            <input name="Input.Items[0].DurationSeconds" class="form-control" value="30" />
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-danger remove-row">Xóa</button>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-primary">Lưu nội dung</button>
+        </div>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const itemsTable = document.getElementById('items-table').querySelector('tbody');
+        const addRowBtn = document.getElementById('add-row');
+        let index = @Model.Input.Items.Count;
+
+        function bindRemoveButtons() {
+            document.querySelectorAll('.remove-row').forEach(btn => {
+                btn.onclick = () => {
+                    const row = btn.closest('tr');
+                    row.remove();
+                };
+            });
+        }
+
+        addRowBtn.addEventListener('click', () => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <select name="Input.Items[${index}].TemplateInstanceId" class="form-select">
+                        ${buildOptions()}
+                    </select>
+                </td>
+                <td>
+                    <input name="Input.Items[${index}].Order" class="form-control" value="${index + 1}" />
+                </td>
+                <td>
+                    <input name="Input.Items[${index}].DurationSeconds" class="form-control" value="30" />
+                </td>
+                <td class="text-end">
+                    <button type="button" class="btn btn-sm btn-outline-danger remove-row">Xóa</button>
+                </td>`;
+            itemsTable.appendChild(row);
+            index++;
+            bindRemoveButtons();
+        });
+
+        function buildOptions() {
+            const options = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.InstanceOptions.Select(o => new { o.InstanceId, o.DisplayName })));
+            return options.map(opt => `<option value="${opt.instanceId}">${opt.displayName}</option>`).join('');
+        }
+
+        bindRemoveButtons();
+    </script>
+}

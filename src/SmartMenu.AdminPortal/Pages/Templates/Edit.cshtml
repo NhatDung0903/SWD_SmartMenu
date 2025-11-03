@@ -1,0 +1,42 @@
+﻿@page "{id:guid}"
+@model SmartMenu.AdminPortal.Pages.Templates.EditModel
+@{
+    ViewData["Title"] = "Chỉnh sửa mẫu";
+    ViewData["Subtitle"] = "Điều chỉnh định nghĩa bố cục và metadata";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Cập nhật mẫu</h2>
+            <span class="text-muted">Chỉnh sửa nội dung bố cục và thông tin metadata</span>
+        </div>
+    </div>
+
+    <form method="post" class="row g-4">
+        @Html.AntiForgeryToken()
+        <div class="col-12">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.LayoutJson" class="form-label">JSON bố cục</label>
+            <textarea asp-for="Input.LayoutJson" class="form-control" rows="7" spellcheck="false"></textarea>
+            <span asp-validation-for="Input.LayoutJson" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.MetadataJson" class="form-label">JSON metadata</label>
+            <textarea asp-for="Input.MetadataJson" class="form-control" rows="5" spellcheck="false"></textarea>
+            <span asp-validation-for="Input.MetadataJson" class="text-danger"></span>
+        </div>
+        <div class="col-12 d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-outline-primary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

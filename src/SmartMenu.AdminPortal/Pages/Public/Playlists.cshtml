@@ -1,0 +1,160 @@
+﻿@page
+@using System.Globalization
+@model SmartMenu.AdminPortal.Pages.Public.PlaylistsModel
+@{
+    Layout = "~/Pages/Shared/_PublicLayout.cshtml";
+    ViewData["Title"] = "Đặt món theo danh sách phát";
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="surface-card h-100">
+            <div class="surface-card-header">
+                <div>
+                    <h2 class="h5 mb-1">Danh sách phát nổi bật</h2>
+                    <span class="text-muted">Chọn danh sách để xem và đặt món</span>
+                </div>
+            </div>
+            <div class="list-group list-group-flush">
+                @if (!Model.Playlists.Any())
+                {
+                    <div class="p-3 text-muted">Hiện chưa có danh sách phát công khai.</div>
+                }
+                else
+                {
+                    foreach (var playlist in Model.Playlists)
+                    {
+                        var active = Model.SelectedPlaylist?.Id == playlist.Id ? "active" : string.Empty;
+                        <a class="list-group-item list-group-item-action @active" asp-page="./Playlists" asp-route-playlistId="@playlist.Id">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>@playlist.Name</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M6.854 3.646a.5.5 0 0 1 0 .708L3.207 8l3.647 3.646a.5.5 0 0 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 0 1 .708 0z" />
+                                </svg>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(playlist.Description))
+                            {
+                                <small class="text-muted d-block mt-1">@playlist.Description</small>
+                            }
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+        {
+            <div class="alert alert-success">@Model.SuccessMessage</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger">@Model.ErrorMessage</div>
+        }
+
+        @if (Model.SelectedPlaylist is null)
+        {
+            <div class="surface-card">
+                <p class="mb-0 text-muted">Hãy chọn một danh sách phát để xem thực đơn và đặt món.</p>
+            </div>
+        }
+        else
+        {
+            <div class="surface-card mb-4">
+                <div class="surface-card-header">
+                    <div>
+                        <h2 class="h5 mb-1">@Model.SelectedPlaylist.Name</h2>
+                        <span class="text-muted">@Model.SelectedPlaylist.Description</span>
+                    </div>
+                </div>
+                @if (!Model.SelectedPlaylist.Products.Any())
+                {
+                    <div class="p-3 text-muted">Chưa có sản phẩm khả dụng trong danh sách phát này.</div>
+                }
+                else
+                {
+                    <form method="post" class="row g-4">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="OrderInput.PlaylistId" />
+
+                        <div class="col-12">
+                            <h3 class="h6 mb-3">Thông tin khách hàng</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="OrderInput.CustomerName" class="form-label"></label>
+                                    <input asp-for="OrderInput.CustomerName" class="form-control" />
+                                    <span asp-validation-for="OrderInput.CustomerName" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="OrderInput.CustomerPhone" class="form-label"></label>
+                                    <input asp-for="OrderInput.CustomerPhone" class="form-control" />
+                                    <span asp-validation-for="OrderInput.CustomerPhone" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="OrderInput.CustomerEmail" class="form-label"></label>
+                                    <input asp-for="OrderInput.CustomerEmail" class="form-control" />
+                                    <span asp-validation-for="OrderInput.CustomerEmail" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="OrderInput.Notes" class="form-label"></label>
+                                    <textarea asp-for="OrderInput.Notes" rows="1" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <h3 class="h6 mb-3">Chọn món</h3>
+                            <div class="row g-3">
+                                @for (var i = 0; i < Model.OrderInput.Items.Count; i++)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="border rounded-3 p-3 h-100 d-flex flex-column">
+                                            <input type="hidden" asp-for="OrderInput.Items[@i].ProductId" />
+                                            <input type="hidden" asp-for="OrderInput.Items[@i].ProductName" />
+                                            <input type="hidden" asp-for="OrderInput.Items[@i].ProductSku" />
+                                            <input type="hidden" asp-for="OrderInput.Items[@i].Price" />
+                                            <input type="hidden" asp-for="OrderInput.Items[@i].Availability" />
+
+                                            <div class="mb-2">
+                                                <strong>@Model.OrderInput.Items[i].ProductName</strong>
+                                                <div class="text-muted small">Mã SKU: @Model.OrderInput.Items[i].ProductSku</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <span class="fw-semibold">@Model.OrderInput.Items[i].Price.ToString("c0", CultureInfo.GetCultureInfo("vi-VN"))</span>
+                                            </div>
+                                            <div class="mt-auto">
+                                                <label asp-for="OrderInput.Items[@i].Quantity" class="form-label">Số lượng</label>
+                                                @if (Model.OrderInput.Items[i].Availability)
+                                                {
+                                                    <input asp-for="OrderInput.Items[@i].Quantity" class="form-control" type="number" min="0" max="20" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="OrderInput.Items[@i].Quantity" class="form-control" type="number" min="0" max="20" disabled />
+                                                }
+                                                <span asp-validation-for="OrderInput.Items[@i].Quantity" class="text-danger"></span>
+                                                @if (!Model.OrderInput.Items[i].Availability)
+                                                {
+                                                    <div class="text-warning small mt-1">Món này tạm ngừng phục vụ.</div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-primary px-4">Gửi đơn hàng</button>
+                        </div>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

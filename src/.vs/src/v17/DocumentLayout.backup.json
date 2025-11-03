@@ -1,0 +1,405 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\NhatDung\\SmartMenu\\src\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\public\\playlists.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\public\\playlists.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\auth\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\auth\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\public\\playlists.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\public\\playlists.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\shared\\_publiclayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\shared\\_publiclayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67AC9653-26EA-5E7E-71C8-397C93E57A5A}|SmartMenu.Api\\SmartMenu.Api.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.api\\controllers\\publicplaylistscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67AC9653-26EA-5E7E-71C8-397C93E57A5A}|SmartMenu.Api\\SmartMenu.Api.csproj|solutionrelative:smartmenu.api\\controllers\\publicplaylistscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67AC9653-26EA-5E7E-71C8-397C93E57A5A}|SmartMenu.Api\\SmartMenu.Api.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67AC9653-26EA-5E7E-71C8-397C93E57A5A}|SmartMenu.Api\\SmartMenu.Api.csproj|solutionrelative:smartmenu.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\playlists\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\playlists\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A64C5AA3-0FB9-34AE-380A-DB6CA332B9D2}|SmartMenu.SmartTV\\SmartMenu.SmartTV.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.smarttv\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A64C5AA3-0FB9-34AE-380A-DB6CA332B9D2}|SmartMenu.SmartTV\\SmartMenu.SmartTV.csproj|solutionrelative:smartmenu.smarttv\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\menus\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\menus\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\logging\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\logging\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\integrations\\integrationeventlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\integrations\\integrationeventlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\devices\\store.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\devices\\store.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\devices\\device.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\devices\\device.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\auth\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\auth\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\domainmodel\\auth\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\domainmodel\\auth\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.domain\\smartmenu.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{83BEF5A5-3F99-BA5B-390F-2F416E522E2D}|SmartMenu.Domain\\SmartMenu.Domain.csproj|solutionrelative:smartmenu.domain\\smartmenu.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD49436-8AB6-E054-C8F6-101BD6735BA4}|SmartMenu.BackgroundJobs\\SmartMenu.BackgroundJobs.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.backgroundjobs\\worker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD49436-8AB6-E054-C8F6-101BD6735BA4}|SmartMenu.BackgroundJobs\\SmartMenu.BackgroundJobs.csproj|solutionrelative:smartmenu.backgroundjobs\\worker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD49436-8AB6-E054-C8F6-101BD6735BA4}|SmartMenu.BackgroundJobs\\SmartMenu.BackgroundJobs.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.backgroundjobs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0AD49436-8AB6-E054-C8F6-101BD6735BA4}|SmartMenu.BackgroundJobs\\SmartMenu.BackgroundJobs.csproj|solutionrelative:smartmenu.backgroundjobs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\pages\\templates\\instances.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\pages\\templates\\instances.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.adminportal\\smartmenu.adminportal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E95EFBE5-D335-E6FC-DF63-1C015239B9CB}|SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj|solutionrelative:smartmenu.adminportal\\smartmenu.adminportal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67AC9653-26EA-5E7E-71C8-397C93E57A5A}|SmartMenu.Api\\SmartMenu.Api.csproj|d:\\nhatdung\\smartmenu\\src\\smartmenu.api\\smartmenu.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{67AC9653-26EA-5E7E-71C8-397C93E57A5A}|SmartMenu.Api\\SmartMenu.Api.csproj|solutionrelative:smartmenu.api\\smartmenu.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:11:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Playlists.cshtml.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml.cs",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml.cs",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAUwI0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:46:10.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml.cs",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:46:04.012Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:45:58.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_PublicLayout.cshtml",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Shared\\_PublicLayout.cshtml",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Shared\\_PublicLayout.cshtml",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Shared\\_PublicLayout.cshtml",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Shared\\_PublicLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:45:01.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Playlists.cshtml",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Public\\Playlists.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:43:19.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PublicPlaylistsController.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Api\\Controllers\\PublicPlaylistsController.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Api\\Controllers\\PublicPlaylistsController.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Api\\Controllers\\PublicPlaylistsController.cs",
+              "RelativeToolTip": "SmartMenu.Api\\Controllers\\PublicPlaylistsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:43:04.612Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Api\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Api\\Controllers\\ProductsController.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Api\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "SmartMenu.Api\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:42:50.994Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Playlists\\Index.cshtml",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Playlists\\Index.cshtml",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Playlists\\Index.cshtml",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Playlists\\Index.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:42:28.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.SmartTV\\_Imports.razor",
+              "RelativeDocumentMoniker": "SmartMenu.SmartTV\\_Imports.razor",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.SmartTV\\_Imports.razor",
+              "RelativeToolTip": "SmartMenu.SmartTV\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T06:03:41.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Product.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Menus\\Product.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Menus\\Product.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Menus\\Product.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Menus\\Product.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:26:18.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AuditLog.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Logging\\AuditLog.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Logging\\AuditLog.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Logging\\AuditLog.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Logging\\AuditLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:26:12.177Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IntegrationEventLog.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Integrations\\IntegrationEventLog.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Integrations\\IntegrationEventLog.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Integrations\\IntegrationEventLog.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Integrations\\IntegrationEventLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:26:04.931Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Store.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Devices\\Store.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Devices\\Store.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Devices\\Store.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Devices\\Store.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:25:58.13Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Device.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Devices\\Device.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Devices\\Device.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Devices\\Device.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Devices\\Device.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:25:51.948Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Auth\\User.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Auth\\User.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Auth\\User.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Auth\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:25:37.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Role.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Auth\\Role.cs",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\DomainModel\\Auth\\Role.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\DomainModel\\Auth\\Role.cs",
+              "RelativeToolTip": "SmartMenu.Domain\\DomainModel\\Auth\\Role.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:25:21.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SmartMenu.Domain.csproj",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\SmartMenu.Domain.csproj",
+              "RelativeDocumentMoniker": "SmartMenu.Domain\\SmartMenu.Domain.csproj",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Domain\\SmartMenu.Domain.csproj",
+              "RelativeToolTip": "SmartMenu.Domain\\SmartMenu.Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-21T14:25:14.537Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Worker.cs",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.BackgroundJobs\\Worker.cs",
+              "RelativeDocumentMoniker": "SmartMenu.BackgroundJobs\\Worker.cs",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.BackgroundJobs\\Worker.cs",
+              "RelativeToolTip": "SmartMenu.BackgroundJobs\\Worker.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T14:25:09.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.BackgroundJobs\\appsettings.json",
+              "RelativeDocumentMoniker": "SmartMenu.BackgroundJobs\\appsettings.json",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.BackgroundJobs\\appsettings.json",
+              "RelativeToolTip": "SmartMenu.BackgroundJobs\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-21T14:25:01.416Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Instances.cshtml",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Templates\\Instances.cshtml",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\Pages\\Templates\\Instances.cshtml",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\Pages\\Templates\\Instances.cshtml",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\Pages\\Templates\\Instances.cshtml",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAawF8AAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T13:04:25.232Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "SmartMenu.AdminPortal.csproj",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj",
+              "RelativeDocumentMoniker": "SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj",
+              "RelativeToolTip": "SmartMenu.AdminPortal\\SmartMenu.AdminPortal.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-21T13:00:41.837Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "SmartMenu.Api.csproj",
+              "DocumentMoniker": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Api\\SmartMenu.Api.csproj",
+              "RelativeDocumentMoniker": "SmartMenu.Api\\SmartMenu.Api.csproj",
+              "ToolTip": "D:\\NhatDung\\SmartMenu\\src\\SmartMenu.Api\\SmartMenu.Api.csproj",
+              "RelativeToolTip": "SmartMenu.Api\\SmartMenu.Api.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-21T13:00:34.965Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

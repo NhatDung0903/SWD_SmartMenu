@@ -1,0 +1,77 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Playlists.IndexModel
+@{
+    ViewData["Title"] = "Danh sách phát";
+    ViewData["Subtitle"] = "Biên tập chuỗi trình chiếu cho từng màn hình";
+    string StatusClass(string status) => status?.ToLower() switch
+    {
+        "draft" => "tag status-draft",
+        "ready" => "tag status-ready",
+        "published" => "tag status-published",
+        "archived" => "tag status-archived",
+        _ => "tag"
+    };
+    string StatusLabel(string status) => status?.ToLower() switch
+    {
+        "draft" => "Bản nháp",
+        "ready" => "Sẵn sàng",
+        "published" => "Đã phát hành",
+        "archived" => "Đã lưu trữ",
+        _ => status ?? string.Empty
+    };
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Thư viện danh sách phát</h2>
+            <span class="text-muted">Kết hợp các phiên bản mẫu và phân phối tới thiết bị</span>
+        </div>
+        <div class="floating-toolbar">
+            <a class="btn btn-primary" asp-page="Create">Tạo danh sách phát</a>
+        </div>
+    </div>
+
+    @if (!Model.Playlists.Any())
+    {
+        <div class="alert alert-info mb-0">Chưa có danh sách phát nào. Hãy tạo mới để bắt đầu lập lịch.</div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Tên</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày tạo</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var playlist in Model.Playlists)
+            {
+                <tr>
+                    <td>
+                        <strong>@playlist.Name</strong>
+                        <div class="text-muted small">Cập nhật @playlist.UpdatedAt.ToLocalTime().ToString("g")</div>
+                    </td>
+                    <td><span class="@StatusClass(playlist.Status)">@StatusLabel(playlist.Status)</span></td>
+                    <td>@playlist.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td class="text-end">
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@playlist.Id">Chỉnh sửa</a>
+                            <a class="btn btn-sm btn-outline-info" asp-page="Items" asp-route-id="@playlist.Id">Nội dung</a>
+                            <form method="post" asp-page-handler="Status" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="playlistId" value="@playlist.Id" />
+                                <input type="hidden" name="status" value="Published" />
+                                <button type="submit" class="btn btn-sm btn-outline-success" @(playlist.Status == "Published" ? "disabled" : null)>Phát hành</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

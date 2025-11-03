@@ -1,0 +1,15 @@
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\bin\Debug\net8.0\SmartMenu.Application.deps.json
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\bin\Debug\net8.0\SmartMenu.Application.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\bin\Debug\net8.0\SmartMenu.Application.pdb
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\bin\Debug\net8.0\SmartMenu.Domain.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\bin\Debug\net8.0\SmartMenu.Domain.pdb
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.csproj.AssemblyReference.cache
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.AssemblyInfoInputs.cache
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.AssemblyInfo.cs
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.csproj.CoreCompileInputs.cache
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMen.B963B347.Up2Date
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\refint\SmartMenu.Application.dll
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\SmartMenu.Application.pdb
+D:\NhatDung\SmartMenu\src\SmartMenu.Application\obj\Debug\net8.0\ref\SmartMenu.Application.dll

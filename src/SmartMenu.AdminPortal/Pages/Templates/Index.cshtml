@@ -1,0 +1,78 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Templates.IndexModel
+@{
+    ViewData["Title"] = "Thư viện mẫu";
+    ViewData["Subtitle"] = "Thiết kế bố cục tái sử dụng và quản lý vòng đời mẫu";
+    string StatusClass(string status) => status?.ToLower() switch
+    {
+        "draft" => "tag status-draft",
+        "ready" => "tag status-ready",
+        "published" => "tag status-published",
+        "archived" => "tag status-archived",
+        _ => "tag status-ready"
+    };
+    string StatusLabel(string status) => status?.ToLower() switch
+    {
+        "draft" => "Bản nháp",
+        "ready" => "Sẵn sàng",
+        "published" => "Đã phát hành",
+        "archived" => "Đã lưu trữ",
+        _ => status ?? string.Empty
+    };
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Danh sách mẫu</h2>
+            <span class="text-muted">@Model.Templates.Count mẫu khả dụng</span>
+        </div>
+        <div class="floating-toolbar">
+            <a class="btn btn-primary" asp-page="Create">Tạo mẫu mới</a>
+        </div>
+    </div>
+
+    @if (!Model.Templates.Any())
+    {
+        <div class="alert alert-info mb-0">Hiện chưa có mẫu nào. Hãy tạo bố cục đầu tiên để bắt đầu.</div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Tên mẫu</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày tạo</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var template in Model.Templates)
+            {
+                <tr>
+                    <td>
+                        <strong>@template.Name</strong>
+                        <div class="text-muted small">Cập nhật @template.UpdatedAt.ToLocalTime().ToString("g")</div>
+                    </td>
+                    <td>
+                        <span class="@StatusClass(template.Status)">@StatusLabel(template.Status)</span>
+                    </td>
+                    <td>@template.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td class="text-end">
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@template.Id">Chỉnh sửa</a>
+                            <a class="btn btn-sm btn-outline-info" asp-page="Instances" asp-route-id="@template.Id">Phiên bản</a>
+                            <form method="post" asp-page-handler="Archive" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@template.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Lưu trữ" onclick="return confirm('Bạn có chắc chắn muốn lưu trữ mẫu này?');">Lưu trữ</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

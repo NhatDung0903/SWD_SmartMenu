@@ -1,0 +1,37 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Playlists.CreateModel
+@{
+    ViewData["Title"] = "Tạo danh sách phát";
+    ViewData["Subtitle"] = "Kết hợp các phiên bản mẫu đã duyệt thành chuỗi phát";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Tạo danh sách phát</h2>
+            <span class="text-muted">Đặt tên dễ nhớ và mô tả (nếu cần)</span>
+        </div>
+    </div>
+
+    <form method="post" class="row g-4">
+        @Html.AntiForgeryToken()
+        <div class="col-12">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.Description" class="form-label"></label>
+            <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Input.Description" class="text-danger"></span>
+        </div>
+        <div class="col-12 d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-outline-primary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu danh sách phát</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

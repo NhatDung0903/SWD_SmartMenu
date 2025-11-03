@@ -1,0 +1,60 @@
+﻿@page
+@model SmartMenu.AdminPortal.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+    ViewData["Subtitle"] = "Nhập thông tin món, giá bán và phân loại";
+}
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <div>
+            <h2>Tạo sản phẩm</h2>
+            <span class="text-muted">Cung cấp SKU, mô tả, giá bán và danh mục</span>
+        </div>
+    </div>
+
+    <form method="post" class="row g-4">
+        @Html.AntiForgeryToken()
+        <div class="col-md-4">
+            <label asp-for="Input.Sku" class="form-label"></label>
+            <input asp-for="Input.Sku" class="form-control" />
+            <span asp-validation-for="Input.Sku" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.Description" class="form-label"></label>
+            <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Input.Price" class="form-label"></label>
+            <input asp-for="Input.Price" class="form-control" />
+            <span asp-validation-for="Input.Price" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Input.CategoryId" class="form-label"></label>
+            <select asp-for="Input.CategoryId" class="form-select" asp-items="@(new SelectList(Model.Categories, nameof(CategoryViewModel.Id), nameof(CategoryViewModel.Name)))"></select>
+            <span asp-validation-for="Input.CategoryId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Input.ImageUrl" class="form-label"></label>
+            <input asp-for="Input.ImageUrl" class="form-control" />
+        </div>
+        <div class="col-12">
+            <label asp-for="Input.NutritionJson" class="form-label"></label>
+            <textarea asp-for="Input.NutritionJson" class="form-control" rows="3" spellcheck="false"></textarea>
+            <small class="text-muted">Nhập thông tin dinh dưỡng hoặc cảnh báo dị ứng dưới dạng JSON.</small>
+        </div>
+        <div class="col-12 d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-outline-primary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
